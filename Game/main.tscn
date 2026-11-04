@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://q47embq3y3q1"]
+
+[ext_resource type="PackedScene" path="res://Player/player.tscn" id="1_xb63x"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
+size = Vector2(1280, 50)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_f5lw1"]
+size = Vector2(50, 720)
+
+[node name="Main" type="Node2D" unique_id=2006141022]
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=706659692]
+offset_right = 1280.0
+offset_bottom = 720.0
+color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+
+[node name="Walls" type="Node2D" parent="." unique_id=603767161]
+
+[node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1878126566]
+position = Vector2(640, -25)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/TopWall" unique_id=1760218371]
+shape = SubResource("RectangleShape2D_jpyye")
+
+[node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=35466312]
+position = Vector2(640, 745)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/BottomWall" unique_id=582038588]
+shape = SubResource("RectangleShape2D_jpyye")
+
+[node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=895230247]
+position = Vector2(-25, 360)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/LeftWall" unique_id=2130276964]
+shape = SubResource("RectangleShape2D_f5lw1")
+
+[node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1275838955]
+position = Vector2(1305, 360)
+collision_layer = 8
+collision_mask = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=729793474]
+shape = SubResource("RectangleShape2D_f5lw1")
+
+[node name="Player" parent="." unique_id=201388482 instance=ExtResource("1_xb63x")]
+position = Vector2(640, 360)
