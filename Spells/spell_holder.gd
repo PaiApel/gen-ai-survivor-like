@@ -1,0 +1,31 @@
+class_name SpellHolder
+extends Node
+## Owns the caster's spell slots and creates a [Spell] for each occupied slot.
+## Must be a child of the Node2D that casts (the player).
+
+@export var max_slots: int = 3
+@export var starting_spell: SpellData
+
+var _spells: Array[Spell] = []
+
+@onready var _caster: Node2D = get_parent() as Node2D
+
+
+func _ready() -> void:
+	assert(_caster != null, "SpellHolder must be a child of a Node2D.")
+	if starting_spell == null:
+		push_warning("SpellHolder has no starting spell.")
+	else:
+		add_spell(starting_spell)
+
+
+## Puts [param data] in a free slot. Returns false if every slot is taken.
+func add_spell(data: SpellData) -> bool:
+	if _spells.size() >= max_slots:
+		push_warning("SpellHolder is full. '%s' was not added." % data.display_name)
+		return false
+	var spell: Spell = Spell.new()
+	spell.setup(data, _caster)
+	add_child(spell)
+	_spells.append(spell)
+	return true

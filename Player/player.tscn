@@ -2,6 +2,8 @@
 
 [ext_resource type="Script" uid="uid://dk5b7nbh28in6" path="res://Player/player.gd" id="1_player"]
 [ext_resource type="Script" path="res://Shared/health_component.gd" id="2_health"]
+[ext_resource type="Script" path="res://Spells/spell_holder.gd" id="3_holder"]
+[ext_resource type="Resource" path="res://Spells/data/placeholder_projectile.tres" id="4_spell"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 14.0
@@ -25,3 +27,7 @@ position_smoothing_speed = 8.0
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_health")
 invulnerability_time = 0.5
+
+[node name="SpellHolder" type="Node" parent="."]
+script = ExtResource("3_holder")
+starting_spell = ExtResource("4_spell")

@@ -54,26 +54,30 @@ shape = SubResource("RectangleShape2D_f5lw1")
 [node name="Player" parent="." unique_id=201388482 instance=ExtResource("1_xb63x")]
 position = Vector2(640, 360)
 
-[node name="Enemy" parent="." unique_id=1968889642 instance=ExtResource("2_gab3r")]
+[node name="Projectiles" type="Node2D" parent="." unique_id=965402342 groups=["projectile_container"]]
+
+[node name="Enemies" type="Node2D" parent="." unique_id=418229256]
+
+[node name="Enemy" parent="Enemies" unique_id=1968889642 instance=ExtResource("2_gab3r")]
 position = Vector2(231, 323)
 data = ExtResource("3_b0md6")
 
-[node name="Enemy2" parent="." unique_id=3157419 instance=ExtResource("2_gab3r")]
+[node name="Enemy2" parent="Enemies" unique_id=3157419 instance=ExtResource("2_gab3r")]
 position = Vector2(302, 566)
 data = ExtResource("3_b0md6")
 
-[node name="Enemy3" parent="." unique_id=1006005036 instance=ExtResource("2_gab3r")]
+[node name="Enemy3" parent="Enemies" unique_id=1006005036 instance=ExtResource("2_gab3r")]
 position = Vector2(1236, 669)
 data = ExtResource("3_b0md6")
 
-[node name="Enemy4" parent="." unique_id=72444267 instance=ExtResource("2_gab3r")]
+[node name="Enemy4" parent="Enemies" unique_id=72444267 instance=ExtResource("2_gab3r")]
 position = Vector2(1502, 172)
 data = ExtResource("3_b0md6")
 
-[node name="Enemy5" parent="." unique_id=722259088 instance=ExtResource("2_gab3r")]
+[node name="Enemy5" parent="Enemies" unique_id=722259088 instance=ExtResource("2_gab3r")]
 position = Vector2(1092, -185)
 data = ExtResource("3_b0md6")
 
-[node name="Enemy6" parent="." unique_id=1446596033 instance=ExtResource("2_gab3r")]
+[node name="Enemy6" parent="Enemies" unique_id=1446596033 instance=ExtResource("2_gab3r")]
 position = Vector2(545, -177)
 data = ExtResource("3_b0md6")
