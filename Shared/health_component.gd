@@ -7,20 +7,45 @@ signal damaged(amount: float)
 signal health_depleted
 
 @export var max_health: float = 100.0
+## Seconds after a hit during which further damage is ignored. 0 disables it.
+@export var invulnerability_time: float = 0.0
 
 var current_health: float
+
+var _invulnerability_remaining: float = 0.0
 
 
 func _ready() -> void:
 	current_health = max_health
+	# Only ticks while an invulnerability window is open, so entities that
+	# never use one (enemies) pay no per-frame cost.
+	set_process(false)
 
 
-## Subtracts [param amount] from health. Does nothing once health is depleted,
-## so a swarm hitting in the same frame can't emit [signal health_depleted] twice.
+func _process(delta: float) -> void:
+	_invulnerability_remaining -= delta
+	if _invulnerability_remaining <= 0.0:
+		set_process(false)
+
+
+## Sets max health and refills current health. Child nodes run [method _ready]
+## before their parent, so an owner that applies its own stats in its [method _ready]
+## calls this to override the defaults.
+func initialize(new_max_health: float) -> void:
+	max_health = new_max_health
+	current_health = new_max_health
+
+
+## Subtracts [param amount] from health. Does nothing once health is depleted
+## or while invulnerable, so a swarm hitting in the same frame can't stack damage
+## or emit [signal health_depleted] twice.
 func take_damage(amount: float) -> void:
-	if current_health <= 0.0:
+	if current_health <= 0.0 or _invulnerability_remaining > 0.0:
 		return
 	current_health = maxf(current_health - amount, 0.0)
 	damaged.emit(amount)
 	if current_health <= 0.0:
 		health_depleted.emit()
+	elif invulnerability_time > 0.0:
+		_invulnerability_remaining = invulnerability_time
+		set_process(true)

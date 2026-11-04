@@ -1,0 +1,11 @@
+[gd_resource type="Resource" script_class="EnemyData" format=3]
+
+[ext_resource type="Script" path="res://Enemy/enemy_data.gd" id="1_data"]
+
+[resource]
+script = ExtResource("1_data")
+max_health = 20.0
+move_speed = 90.0
+contact_damage = 10.0
+xp_value = 1
+color = Color(0.9, 0.3, 0.3, 1)

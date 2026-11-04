@@ -6,7 +6,7 @@
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 14.0
 
-[node name="Player" type="CharacterBody2D" unique_id=1242206274]
+[node name="Player" type="CharacterBody2D" unique_id=1242206274 groups=["player"]]
 collision_mask = 8
 motion_mode = 1
 script = ExtResource("1_player")
@@ -24,3 +24,4 @@ position_smoothing_speed = 8.0
 
 [node name="HealthComponent" type="Node" parent="."]
 script = ExtResource("2_health")
+invulnerability_time = 0.5

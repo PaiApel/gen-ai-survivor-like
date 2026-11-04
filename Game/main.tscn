@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://q47embq3y3q1"]
 
-[ext_resource type="PackedScene" path="res://Player/player.tscn" id="1_xb63x"]
+[ext_resource type="PackedScene" uid="uid://bydrj4q5giecr" path="res://Player/player.tscn" id="1_xb63x"]
+[ext_resource type="PackedScene" path="res://Enemy/enemy.tscn" id="2_gab3r"]
+[ext_resource type="Resource" path="res://Enemy/data/placeholder_enemy.tres" id="3_b0md6"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1280, 50)
@@ -51,3 +53,27 @@ shape = SubResource("RectangleShape2D_f5lw1")
 
 [node name="Player" parent="." unique_id=201388482 instance=ExtResource("1_xb63x")]
 position = Vector2(640, 360)
+
+[node name="Enemy" parent="." unique_id=1968889642 instance=ExtResource("2_gab3r")]
+position = Vector2(231, 323)
+data = ExtResource("3_b0md6")
+
+[node name="Enemy2" parent="." unique_id=3157419 instance=ExtResource("2_gab3r")]
+position = Vector2(302, 566)
+data = ExtResource("3_b0md6")
+
+[node name="Enemy3" parent="." unique_id=1006005036 instance=ExtResource("2_gab3r")]
+position = Vector2(1236, 669)
+data = ExtResource("3_b0md6")
+
+[node name="Enemy4" parent="." unique_id=72444267 instance=ExtResource("2_gab3r")]
+position = Vector2(1502, 172)
+data = ExtResource("3_b0md6")
+
+[node name="Enemy5" parent="." unique_id=722259088 instance=ExtResource("2_gab3r")]
+position = Vector2(1092, -185)
+data = ExtResource("3_b0md6")
+
+[node name="Enemy6" parent="." unique_id=1446596033 instance=ExtResource("2_gab3r")]
+position = Vector2(545, -177)
+data = ExtResource("3_b0md6")
