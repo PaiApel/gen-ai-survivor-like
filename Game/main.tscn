@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://q47embq3y3q1"]
 
+[ext_resource type="Script" uid="uid://qg06ou7urjgn" path="res://Game/main.gd" id="1_b0md6"]
 [ext_resource type="PackedScene" uid="uid://bydrj4q5giecr" path="res://Player/player.tscn" id="1_xb63x"]
-[ext_resource type="PackedScene" path="res://Enemy/enemy.tscn" id="2_gab3r"]
-[ext_resource type="Resource" path="res://Enemy/data/placeholder_enemy.tres" id="3_b0md6"]
+[ext_resource type="PackedScene" path="res://Game/enemy_spawner.tscn" id="3_aq0ho"]
+[ext_resource type="PackedScene" path="res://UI/game_over_screen.tscn" id="4_o0bm1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1280, 50)
@@ -10,7 +11,14 @@ size = Vector2(1280, 50)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f5lw1"]
 size = Vector2(50, 720)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_sbhkq"]
+size = Vector2(1280, 200)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wi015"]
+size = Vector2(200, 720)
+
 [node name="Main" type="Node2D" unique_id=2006141022]
+script = ExtResource("1_b0md6")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=706659692]
 offset_right = 1280.0
@@ -56,28 +64,39 @@ position = Vector2(640, 360)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=965402342 groups=["projectile_container"]]
 
-[node name="Enemies" type="Node2D" parent="." unique_id=418229256]
+[node name="Enemies" type="Node2D" parent="." unique_id=418229256 groups=["enemy_container"]]
 
-[node name="Enemy" parent="Enemies" unique_id=1968889642 instance=ExtResource("2_gab3r")]
-position = Vector2(231, 323)
-data = ExtResource("3_b0md6")
+[node name="Spawners" type="Node2D" parent="." unique_id=1379679976]
 
-[node name="Enemy2" parent="Enemies" unique_id=3157419 instance=ExtResource("2_gab3r")]
-position = Vector2(302, 566)
-data = ExtResource("3_b0md6")
+[node name="EnemySpawner" parent="Spawners" unique_id=430661875 instance=ExtResource("3_aq0ho")]
+position = Vector2(640, -150)
 
-[node name="Enemy3" parent="Enemies" unique_id=1006005036 instance=ExtResource("2_gab3r")]
-position = Vector2(1236, 669)
-data = ExtResource("3_b0md6")
+[node name="SpawnArea" parent="Spawners/EnemySpawner" index="0"]
+shape = SubResource("RectangleShape2D_sbhkq")
 
-[node name="Enemy4" parent="Enemies" unique_id=72444267 instance=ExtResource("2_gab3r")]
-position = Vector2(1502, 172)
-data = ExtResource("3_b0md6")
+[node name="EnemySpawner2" parent="Spawners" unique_id=2092727722 instance=ExtResource("3_aq0ho")]
+position = Vector2(640, 870)
 
-[node name="Enemy5" parent="Enemies" unique_id=722259088 instance=ExtResource("2_gab3r")]
-position = Vector2(1092, -185)
-data = ExtResource("3_b0md6")
+[node name="SpawnArea" parent="Spawners/EnemySpawner2" index="0"]
+shape = SubResource("RectangleShape2D_sbhkq")
 
-[node name="Enemy6" parent="Enemies" unique_id=1446596033 instance=ExtResource("2_gab3r")]
-position = Vector2(545, -177)
-data = ExtResource("3_b0md6")
+[node name="EnemySpawner3" parent="Spawners" unique_id=1379833587 instance=ExtResource("3_aq0ho")]
+position = Vector2(-150, 360)
+
+[node name="SpawnArea" parent="Spawners/EnemySpawner3" index="0"]
+shape = SubResource("RectangleShape2D_wi015")
+
+[node name="EnemySpawner4" parent="Spawners" unique_id=306495484 instance=ExtResource("3_aq0ho")]
+position = Vector2(1430, 360)
+
+[node name="SpawnArea" parent="Spawners/EnemySpawner4" index="0"]
+shape = SubResource("RectangleShape2D_wi015")
+
+[node name="UI" type="CanvasLayer" parent="." unique_id=271076988]
+
+[node name="GameOverScreen" parent="UI" unique_id=310785228 instance=ExtResource("4_o0bm1")]
+
+[editable path="Spawners/EnemySpawner"]
+[editable path="Spawners/EnemySpawner2"]
+[editable path="Spawners/EnemySpawner3"]
+[editable path="Spawners/EnemySpawner4"]
