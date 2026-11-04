@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bydrj4q5giecr"]
 
 [ext_resource type="Script" uid="uid://dk5b7nbh28in6" path="res://Player/player.gd" id="1_player"]
+[ext_resource type="Script" path="res://Shared/health_component.gd" id="2_health"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 14.0
@@ -20,3 +21,6 @@ polygon = PackedVector2Array(16, 0, 8, -14, -8, -14, -16, 0, -8, 14, 8, 14)
 [node name="Camera2D" type="Camera2D" parent="." unique_id=973961176]
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
+
+[node name="HealthComponent" type="Node" parent="."]
+script = ExtResource("2_health")
