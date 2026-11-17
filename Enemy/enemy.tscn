@@ -1,7 +1,7 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c0iql1xrmea3e"]
 
-[ext_resource type="Script" path="res://Enemy/enemy.gd" id="1_enemy"]
-[ext_resource type="Script" path="res://Shared/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://cwy6tjg1ky5hm" path="res://Enemy/enemy.gd" id="1_enemy"]
+[ext_resource type="Script" uid="uid://djqvmg5ddysc3" path="res://Shared/health_component.gd" id="2_health"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 12.0
@@ -9,24 +9,23 @@ radius = 12.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
 radius = 14.0
 
-[node name="Enemy" type="CharacterBody2D" groups=["enemy"]]
+[node name="Enemy" type="CharacterBody2D" unique_id=1467011343 groups=["enemy"]]
 collision_layer = 2
 collision_mask = 0
 motion_mode = 1
 script = ExtResource("1_enemy")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=373483307]
 shape = SubResource("CircleShape2D_body")
 
-[node name="Body" type="Polygon2D" parent="."]
+[node name="Body" type="Polygon2D" parent="." unique_id=816511322]
 polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=2037906800]
 script = ExtResource("2_health")
 
-[node name="ContactArea" type="Area2D" parent="."]
+[node name="ContactArea" type="Area2D" parent="." unique_id=396075862]
 collision_layer = 0
-collision_mask = 1
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea"]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="ContactArea" unique_id=1365652894]
 shape = SubResource("CircleShape2D_contact")

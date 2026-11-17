@@ -1,18 +1,18 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://c4314bwlyckyx"]
 
-[ext_resource type="Script" path="res://Spells/projectile.gd" id="1_projectile"]
+[ext_resource type="Script" uid="uid://cb81s6g5sfwms" path="res://Spells/projectile.gd" id="1_projectile"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_hit"]
 radius = 6.0
 
-[node name="Projectile" type="Area2D"]
+[node name="Projectile" type="Area2D" unique_id=1454586978]
 collision_layer = 4
 collision_mask = 2
 monitorable = false
 script = ExtResource("1_projectile")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1081248573]
 shape = SubResource("CircleShape2D_hit")
 
-[node name="Body" type="Polygon2D" parent="."]
+[node name="Body" type="Polygon2D" parent="." unique_id=1158936322]
 polygon = PackedVector2Array(8, 0, 0, -4, -8, 0, 0, 4)

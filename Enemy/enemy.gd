@@ -42,6 +42,7 @@ func _physics_process(_delta: float) -> void:
 
 
 func _on_health_depleted() -> void:
+	GameEvents.enemy_killed.emit(global_position, data)
 	queue_free()
 
 

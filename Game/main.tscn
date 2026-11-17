@@ -2,8 +2,10 @@
 
 [ext_resource type="Script" uid="uid://qg06ou7urjgn" path="res://Game/main.gd" id="1_b0md6"]
 [ext_resource type="PackedScene" uid="uid://bydrj4q5giecr" path="res://Player/player.tscn" id="1_xb63x"]
-[ext_resource type="PackedScene" path="res://Game/enemy_spawner.tscn" id="3_aq0ho"]
+[ext_resource type="PackedScene" uid="uid://cmqgxeehihp4e" path="res://Game/enemy_spawner.tscn" id="3_aq0ho"]
 [ext_resource type="PackedScene" path="res://UI/game_over_screen.tscn" id="4_o0bm1"]
+[ext_resource type="Script" uid="uid://b25bq2tccn04g" path="res://Game/shard_spawner.gd" id="5_shardspawner"]
+[ext_resource type="PackedScene" path="res://UI/hud.tscn" id="6_hud"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1280, 50)
@@ -59,6 +61,8 @@ collision_mask = 0
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Walls/RightWall" unique_id=729793474]
 shape = SubResource("RectangleShape2D_f5lw1")
 
+[node name="Shards" type="Node2D" parent="." unique_id=38863512 groups=["shard_container"]]
+
 [node name="Player" parent="." unique_id=201388482 instance=ExtResource("1_xb63x")]
 position = Vector2(640, 360)
 
@@ -71,28 +75,33 @@ position = Vector2(640, 360)
 [node name="EnemySpawner" parent="Spawners" unique_id=430661875 instance=ExtResource("3_aq0ho")]
 position = Vector2(640, -150)
 
-[node name="SpawnArea" parent="Spawners/EnemySpawner" index="0"]
+[node name="SpawnArea" parent="Spawners/EnemySpawner" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_sbhkq")
 
 [node name="EnemySpawner2" parent="Spawners" unique_id=2092727722 instance=ExtResource("3_aq0ho")]
 position = Vector2(640, 870)
 
-[node name="SpawnArea" parent="Spawners/EnemySpawner2" index="0"]
+[node name="SpawnArea" parent="Spawners/EnemySpawner2" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_sbhkq")
 
 [node name="EnemySpawner3" parent="Spawners" unique_id=1379833587 instance=ExtResource("3_aq0ho")]
 position = Vector2(-150, 360)
 
-[node name="SpawnArea" parent="Spawners/EnemySpawner3" index="0"]
+[node name="SpawnArea" parent="Spawners/EnemySpawner3" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_wi015")
 
 [node name="EnemySpawner4" parent="Spawners" unique_id=306495484 instance=ExtResource("3_aq0ho")]
 position = Vector2(1430, 360)
 
-[node name="SpawnArea" parent="Spawners/EnemySpawner4" index="0"]
+[node name="SpawnArea" parent="Spawners/EnemySpawner4" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_wi015")
 
+[node name="ShardSpawner" type="Node" parent="." unique_id=786985460]
+script = ExtResource("5_shardspawner")
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=271076988]
+
+[node name="Hud" parent="UI" unique_id=1267461178 instance=ExtResource("6_hud")]
 
 [node name="GameOverScreen" parent="UI" unique_id=310785228 instance=ExtResource("4_o0bm1")]
 

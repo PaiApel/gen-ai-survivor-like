@@ -1,13 +1,13 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://cmqgxeehihp4e"]
 
-[ext_resource type="Script" path="res://Game/enemy_spawner.gd" id="1_spawner"]
+[ext_resource type="Script" uid="uid://2t2vy8mblilk" path="res://Game/enemy_spawner.gd" id="1_spawner"]
 [ext_resource type="PackedScene" path="res://Enemy/enemy.tscn" id="2_enemy"]
 [ext_resource type="Resource" path="res://Enemy/data/placeholder_enemy.tres" id="3_data"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spawn"]
 size = Vector2(200, 100)
 
-[node name="EnemySpawner" type="Area2D"]
+[node name="EnemySpawner" type="Area2D" unique_id=1681333090]
 collision_layer = 0
 collision_mask = 0
 monitoring = false
@@ -16,7 +16,7 @@ script = ExtResource("1_spawner")
 enemy_scene = ExtResource("2_enemy")
 enemy_data = ExtResource("3_data")
 
-[node name="SpawnArea" type="CollisionShape2D" parent="."]
+[node name="SpawnArea" type="CollisionShape2D" parent="." unique_id=1956297317]
 shape = SubResource("RectangleShape2D_spawn")
 
-[node name="SpawnTimer" type="Timer" parent="."]
+[node name="SpawnTimer" type="Timer" parent="." unique_id=1897376505]

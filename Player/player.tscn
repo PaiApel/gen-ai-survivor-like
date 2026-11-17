@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://bydrj4q5giecr"]
 
 [ext_resource type="Script" uid="uid://dk5b7nbh28in6" path="res://Player/player.gd" id="1_player"]
-[ext_resource type="Script" path="res://Shared/health_component.gd" id="2_health"]
-[ext_resource type="Script" path="res://Spells/spell_holder.gd" id="3_holder"]
-[ext_resource type="Resource" path="res://Spells/data/placeholder_projectile.tres" id="4_spell"]
+[ext_resource type="Script" uid="uid://djqvmg5ddysc3" path="res://Shared/health_component.gd" id="2_health"]
+[ext_resource type="Script" uid="uid://belcu3c61mag6" path="res://Spells/spell_holder.gd" id="3_holder"]
+[ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/placeholder_projectile.tres" id="4_spell"]
+[ext_resource type="Script" uid="uid://d2ff0pslj32ls" path="res://Player/player_stats.gd" id="5_stats"]
+[ext_resource type="Script" uid="uid://x56nthwxch4b" path="res://Player/experience.gd" id="6_experience"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_body"]
 radius = 14.0
@@ -24,10 +26,16 @@ polygon = PackedVector2Array(16, 0, 8, -14, -8, -14, -16, 0, -8, 14, 8, 14)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
-[node name="HealthComponent" type="Node" parent="."]
+[node name="HealthComponent" type="Node" parent="." unique_id=1892581561]
 script = ExtResource("2_health")
 invulnerability_time = 0.5
 
-[node name="SpellHolder" type="Node" parent="."]
+[node name="SpellHolder" type="Node" parent="." unique_id=913006206]
 script = ExtResource("3_holder")
 starting_spell = ExtResource("4_spell")
+
+[node name="PlayerStats" type="Node" parent="." unique_id=1647325126]
+script = ExtResource("5_stats")
+
+[node name="Experience" type="Node" parent="." unique_id=1491781687]
+script = ExtResource("6_experience")

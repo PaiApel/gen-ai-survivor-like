@@ -1,8 +1,8 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bolydmttu0hg1"]
 
-[ext_resource type="Script" path="res://UI/game_over_screen.gd" id="1_screen"]
+[ext_resource type="Script" uid="uid://br8bqq2agk7jw" path="res://UI/game_over_screen.gd" id="1_screen"]
 
-[node name="GameOverScreen" type="Control"]
+[node name="GameOverScreen" type="Control" unique_id=522692456]
 process_mode = 3
 visible = false
 layout_mode = 3
@@ -13,7 +13,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1_screen")
 
-[node name="Dim" type="ColorRect" parent="."]
+[node name="Dim" type="ColorRect" parent="." unique_id=1962178160]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,7 +22,7 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0, 0, 0, 0.6)
 
-[node name="Center" type="CenterContainer" parent="."]
+[node name="Center" type="CenterContainer" parent="." unique_id=951413592]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -30,16 +30,16 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 
-[node name="Content" type="VBoxContainer" parent="Center"]
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1530882687]
 layout_mode = 2
 theme_override_constants/separation = 24
 
-[node name="TitleLabel" type="Label" parent="Center/Content"]
+[node name="TitleLabel" type="Label" parent="Center/Content" unique_id=1366010969]
 layout_mode = 2
 theme_override_font_sizes/font_size = 48
 text = "You Died"
 horizontal_alignment = 1
 
-[node name="RestartButton" type="Button" parent="Center/Content"]
+[node name="RestartButton" type="Button" parent="Center/Content" unique_id=1688610403]
 layout_mode = 2
 text = "Restart"

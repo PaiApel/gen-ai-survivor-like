@@ -8,6 +8,8 @@ signal died
 @export var move_speed: float = 250.0
 
 @onready var health_component: HealthComponent = $HealthComponent
+@onready var stats: PlayerStats = $PlayerStats
+@onready var experience: Experience = $Experience
 
 
 func _ready() -> void:

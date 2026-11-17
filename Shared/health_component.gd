@@ -5,6 +5,8 @@ extends Node
 
 signal damaged(amount: float)
 signal health_depleted
+## Emitted whenever current or max health changes, so a health bar needs no polling.
+signal health_changed(current_health: float, max_health: float)
 
 @export var max_health: float = 100.0
 ## Seconds after a hit during which further damage is ignored. 0 disables it.
@@ -34,6 +36,7 @@ func _process(delta: float) -> void:
 func initialize(new_max_health: float) -> void:
 	max_health = new_max_health
 	current_health = new_max_health
+	health_changed.emit(current_health, max_health)
 
 
 ## Subtracts [param amount] from health. Does nothing once health is depleted
@@ -44,6 +47,7 @@ func take_damage(amount: float) -> void:
 		return
 	current_health = maxf(current_health - amount, 0.0)
 	damaged.emit(amount)
+	health_changed.emit(current_health, max_health)
 	if current_health <= 0.0:
 		health_depleted.emit()
 	elif invulnerability_time > 0.0:
