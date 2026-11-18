@@ -10,10 +10,12 @@ signal died
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var stats: PlayerStats = $PlayerStats
 @onready var experience: Experience = $Experience
+@onready var spell_holder: SpellHolder = $SpellHolder
 
 
 func _ready() -> void:
 	health_component.health_depleted.connect(_on_health_depleted)
+	health_component.damaged.connect(_on_damaged)
 	stats.stat_changed.connect(_on_stat_changed)
 
 
@@ -28,6 +30,10 @@ func _physics_process(delta: float) -> void:
 
 func _on_health_depleted() -> void:
 	died.emit()
+
+
+func _on_damaged(amount: float) -> void:
+	GameEvents.player_damaged.emit(amount)
 
 
 func _on_stat_changed(stat: PlayerStats.Stat, amount: float) -> void:

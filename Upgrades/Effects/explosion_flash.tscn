@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://diomsclxyq57a"]
+
+[ext_resource type="Script" uid="uid://5rak6uirhh61" path="res://Upgrades/Effects/explosion_flash.gd" id="1_flash"]
+
+[node name="ExplosionFlash" type="Node2D" unique_id=1705602604]
+top_level = true
+script = ExtResource("1_flash")

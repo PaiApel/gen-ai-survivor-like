@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://b882p4ablljts"]
+
+[ext_resource type="Script" uid="uid://o20rx5c0nb84" path="res://Upgrades/Effects/breakthrough_effect.gd" id="1_effect"]
+
+[node name="BreakthroughEffect" type="Node" unique_id=476345517]
+script = ExtResource("1_effect")

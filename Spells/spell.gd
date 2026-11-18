@@ -16,6 +16,7 @@ func _process(delta: float) -> void:
 		data.behavior.fire(data, _caster, _stats)
 		# Adding (not resetting) keeps the firing rhythm steady across frames.
 		_cooldown_remaining += data.cooldown * _stats.get_cooldown_multiplier()
+		GameEvents.spell_fired.emit(self)
 
 
 ## Call before adding the spell to the tree.
@@ -27,3 +28,15 @@ func setup(spell_data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
 	if data.behavior == null:
 		push_error("Spell '%s' has no behavior assigned." % data.display_name)
 		set_process(false)
+
+
+## Shortens the wait for the next cast by [param seconds]. It can make the spell
+## ready, but never banks extra time beyond that.
+func reduce_cooldown(seconds: float) -> void:
+	_cooldown_remaining = maxf(_cooldown_remaining - seconds, 0.0)
+
+
+## Casts once more without touching the cooldown. It emits no [signal GameEvents.spell_fired],
+## so effects that listen for casts (Echo) can't trigger themselves with it.
+func repeat_cast() -> void:
+	data.behavior.fire(data, _caster, _stats)

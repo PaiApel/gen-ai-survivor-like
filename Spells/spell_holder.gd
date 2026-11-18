@@ -32,3 +32,9 @@ func add_spell(data: SpellData) -> bool:
 	add_child(spell)
 	_spells.append(spell)
 	return true
+
+
+## Shortens the wait for every spell's next cast by [param seconds].
+func reduce_cooldowns(seconds: float) -> void:
+	for spell: Spell in _spells:
+		spell.reduce_cooldown(seconds)

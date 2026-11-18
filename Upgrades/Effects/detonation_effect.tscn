@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://dha64ps5tnhrn"]
+
+[ext_resource type="Script" uid="uid://b7qd7k3l40crg" path="res://Upgrades/Effects/detonation_effect.gd" id="1_effect"]
+
+[node name="DetonationEffect" type="Node" unique_id=1694387342]
+script = ExtResource("1_effect")

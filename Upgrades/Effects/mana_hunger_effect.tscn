@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://do4ofaik7h7e5"]
+
+[ext_resource type="Script" uid="uid://fy6ibq5vsiip" path="res://Upgrades/Effects/mana_hunger_effect.gd" id="1_effect"]
+
+[node name="ManaHungerEffect" type="Node" unique_id=492664243]
+script = ExtResource("1_effect")

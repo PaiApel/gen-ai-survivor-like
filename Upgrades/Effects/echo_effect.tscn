@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://crlicct4gkqac"]
+
+[ext_resource type="Script" uid="uid://d0ikkdfvo6b5d" path="res://Upgrades/Effects/echo_effect.gd" id="1_effect"]
+
+[node name="EchoEffect" type="Node" unique_id=1075091716]
+script = ExtResource("1_effect")
