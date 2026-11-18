@@ -14,3 +14,5 @@ signal player_damaged(amount: float)
 ## [param spell] just fired on its own cooldown. Extra casts made by effects do
 ## not emit this, so an effect that listens to it can't trigger itself.
 signal spell_fired(spell: Spell)
+## The run clock ran out with the player still alive.
+signal run_won

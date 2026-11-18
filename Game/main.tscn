@@ -22,6 +22,7 @@
 [ext_resource type="Resource" path="res://Upgrades/data/mana_hunger.tres" id="20_mana_hunger"]
 [ext_resource type="Resource" path="res://Upgrades/data/breakthrough.tres" id="21_breakthrough"]
 [ext_resource type="Resource" uid="uid://8eyiw0malhcq" path="res://Upgrades/data/echo.tres" id="22_echo"]
+[ext_resource type="Script" uid="uid://cc7mwuu36caw1" path="res://Game/run_clock.gd" id="23_runclock"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1280, 50)
@@ -111,6 +112,9 @@ position = Vector2(1430, 360)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner4" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_wi015")
+
+[node name="RunClock" type="Node" parent="." unique_id=31596818 groups=["run_clock"]]
+script = ExtResource("23_runclock")
 
 [node name="ShardSpawner" type="Node" parent="." unique_id=786985460]
 script = ExtResource("5_shardspawner")

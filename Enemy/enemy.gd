@@ -12,6 +12,7 @@ var _is_touching_player: bool = false
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var contact_area: Area2D = $ContactArea
 @onready var body_polygon: Polygon2D = $Body
+@onready var collision_shape: CollisionShape2D = $CollisionShape2D
 
 
 func _ready() -> void:
@@ -27,6 +28,11 @@ func _ready() -> void:
 	contact_area.body_entered.connect(_on_contact_area_body_entered)
 	contact_area.body_exited.connect(_on_contact_area_body_exited)
 	body_polygon.color = data.color
+	# The children are scaled, not the body itself, since scaling a physics body is unreliable.
+	var body_scale: Vector2 = Vector2.ONE * data.size_scale
+	body_polygon.scale = body_scale
+	collision_shape.scale = body_scale
+	contact_area.scale = body_scale
 
 
 func _physics_process(_delta: float) -> void:
