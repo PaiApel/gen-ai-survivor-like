@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://bwaoir573kjw5"]
+
+[ext_resource type="Script" uid="uid://m7s4u8tv4emg" path="res://UI/upgrade_card.gd" id="1_card"]
+
+[node name="UpgradeCard" type="Button" unique_id=31160185]
+custom_minimum_size = Vector2(220, 200)
+script = ExtResource("1_card")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=157575873]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="Rows" type="VBoxContainer" parent="Margin" unique_id=508740888]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 16
+
+[node name="NameLabel" type="Label" parent="Margin/Rows" unique_id=829184347]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Upgrade"
+horizontal_alignment = 1
+
+[node name="DescriptionLabel" type="Label" parent="Margin/Rows" unique_id=2027289261]
+layout_mode = 2
+size_flags_vertical = 3
+text = "Description"
+horizontal_alignment = 1
+autowrap_mode = 3

@@ -24,15 +24,16 @@ func _physics_process(delta: float) -> void:
 		queue_free()
 
 
-## Applies the spell's stats. Call before adding the projectile to the tree.
-func setup(data: SpellData, direction: Vector2) -> void:
-	_damage = data.damage
+## Applies the spell's stats and the caster's multipliers. Call before adding
+## the projectile to the tree.
+func setup(data: SpellData, direction: Vector2, stats: PlayerStats) -> void:
+	_damage = data.damage * stats.get_damage_multiplier()
 	_speed = data.projectile_speed
 	_direction = direction
 	# Pierce counts enemies passed through, so the final hit is one more.
 	_hits_remaining = data.pierce + 1
 	rotation = direction.angle()
-	scale = Vector2.ONE * data.area
+	scale = Vector2.ONE * data.area * stats.get_area_multiplier()
 	modulate = data.color
 
 

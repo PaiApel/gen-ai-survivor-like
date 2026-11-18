@@ -3,9 +3,20 @@
 [ext_resource type="Script" uid="uid://qg06ou7urjgn" path="res://Game/main.gd" id="1_b0md6"]
 [ext_resource type="PackedScene" uid="uid://bydrj4q5giecr" path="res://Player/player.tscn" id="1_xb63x"]
 [ext_resource type="PackedScene" uid="uid://cmqgxeehihp4e" path="res://Game/enemy_spawner.tscn" id="3_aq0ho"]
-[ext_resource type="PackedScene" path="res://UI/game_over_screen.tscn" id="4_o0bm1"]
+[ext_resource type="PackedScene" uid="uid://bolydmttu0hg1" path="res://UI/game_over_screen.tscn" id="4_o0bm1"]
 [ext_resource type="Script" uid="uid://b25bq2tccn04g" path="res://Game/shard_spawner.gd" id="5_shardspawner"]
-[ext_resource type="PackedScene" path="res://UI/hud.tscn" id="6_hud"]
+[ext_resource type="PackedScene" uid="uid://bxwisjh0u2q5m" path="res://UI/hud.tscn" id="6_hud"]
+[ext_resource type="Script" uid="uid://cp3wtm27neljw" path="res://Upgrades/upgrade_data.gd" id="7_upgradedata"]
+[ext_resource type="Script" uid="uid://c7dfxdd8q55bs" path="res://Upgrades/upgrade_pool.gd" id="8_pool"]
+[ext_resource type="Script" uid="uid://dogdkv8wf1aup" path="res://Game/level_up_controller.gd" id="9_controller"]
+[ext_resource type="PackedScene" uid="uid://c3wrxsi5y3wga" path="res://UI/level_up_screen.tscn" id="10_levelup"]
+[ext_resource type="Resource" path="res://Upgrades/data/max_health.tres" id="11_buff_hp"]
+[ext_resource type="Resource" path="res://Upgrades/data/move_speed.tres" id="12_buff_speed"]
+[ext_resource type="Resource" path="res://Upgrades/data/pickup_range.tres" id="13_buff_pickup"]
+[ext_resource type="Resource" path="res://Upgrades/data/health_regen.tres" id="14_buff_regen"]
+[ext_resource type="Resource" path="res://Upgrades/data/damage.tres" id="15_buff_damage"]
+[ext_resource type="Resource" path="res://Upgrades/data/cooldown.tres" id="16_buff_cooldown"]
+[ext_resource type="Resource" path="res://Upgrades/data/area.tres" id="17_buff_area"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1280, 50)
@@ -99,9 +110,20 @@ shape = SubResource("RectangleShape2D_wi015")
 [node name="ShardSpawner" type="Node" parent="." unique_id=786985460]
 script = ExtResource("5_shardspawner")
 
+[node name="UpgradePool" type="Node" parent="." unique_id=164835224]
+script = ExtResource("8_pool")
+upgrades = Array[ExtResource("7_upgradedata")]([ExtResource("11_buff_hp"), ExtResource("12_buff_speed"), ExtResource("13_buff_pickup"), ExtResource("14_buff_regen"), ExtResource("15_buff_damage"), ExtResource("16_buff_cooldown"), ExtResource("17_buff_area")])
+
+[node name="LevelUpController" type="Node" parent="." unique_id=230354322 node_paths=PackedStringArray("upgrade_pool", "level_up_screen")]
+script = ExtResource("9_controller")
+upgrade_pool = NodePath("../UpgradePool")
+level_up_screen = NodePath("../UI/LevelUpScreen")
+
 [node name="UI" type="CanvasLayer" parent="." unique_id=271076988]
 
 [node name="Hud" parent="UI" unique_id=1267461178 instance=ExtResource("6_hud")]
+
+[node name="LevelUpScreen" parent="UI" unique_id=1897467103 instance=ExtResource("10_levelup")]
 
 [node name="GameOverScreen" parent="UI" unique_id=310785228 instance=ExtResource("4_o0bm1")]
 

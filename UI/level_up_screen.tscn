@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://c3wrxsi5y3wga"]
+
+[ext_resource type="Script" uid="uid://e156qqrw8rrm" path="res://UI/level_up_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" path="res://UI/upgrade_card.tscn" id="2_card"]
+
+[node name="LevelUpScreen" type="Control" unique_id=198408316]
+process_mode = 3
+visible = false
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_screen")
+
+[node name="Dim" type="ColorRect" parent="." unique_id=1029774062]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0.6)
+
+[node name="Center" type="CenterContainer" parent="." unique_id=1637268855]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="Center" unique_id=1901431769]
+layout_mode = 2
+theme_override_constants/separation = 32
+
+[node name="TitleLabel" type="Label" parent="Center/Content" unique_id=1012755117]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Level Up"
+horizontal_alignment = 1
+
+[node name="Cards" type="HBoxContainer" parent="Center/Content" unique_id=953244214]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="UpgradeCard1" parent="Center/Content/Cards" unique_id=1811587324 instance=ExtResource("2_card")]
+layout_mode = 2
+
+[node name="UpgradeCard2" parent="Center/Content/Cards" unique_id=848957379 instance=ExtResource("2_card")]
+layout_mode = 2
+
+[node name="UpgradeCard3" parent="Center/Content/Cards" unique_id=882476477 instance=ExtResource("2_card")]
+layout_mode = 2

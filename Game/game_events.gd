@@ -6,3 +6,6 @@ extends Node
 signal enemy_killed(death_position: Vector2, data: EnemyData)
 ## The player picked up a shard worth [param xp_value] XP.
 signal shard_collected(xp_value: int)
+## The player reached [param new_level]. Emitted once per level, so a big pickup
+## that grants several levels emits it several times.
+signal player_leveled_up(new_level: int)

@@ -30,9 +30,10 @@ position_smoothing_speed = 8.0
 script = ExtResource("2_health")
 invulnerability_time = 0.5
 
-[node name="SpellHolder" type="Node" parent="." unique_id=913006206]
+[node name="SpellHolder" type="Node" parent="." unique_id=913006206 node_paths=PackedStringArray("stats")]
 script = ExtResource("3_holder")
 starting_spell = ExtResource("4_spell")
+stats = NodePath("../PlayerStats")
 
 [node name="PlayerStats" type="Node" parent="." unique_id=1647325126]
 script = ExtResource("5_stats")

@@ -7,7 +7,7 @@ const PROJECTILE_SCENE: PackedScene = preload("res://Spells/projectile.tscn")
 const FAN_ANGLE_DEGREES: float = 12.0
 
 
-func fire(data: SpellData, caster: Node2D) -> void:
+func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
 	var tree: SceneTree = caster.get_tree()
 	var target: Node2D = _find_nearest_enemy(caster.global_position, tree)
 	if target == null:
@@ -23,7 +23,7 @@ func fire(data: SpellData, caster: Node2D) -> void:
 		var fan_steps: float = i - (data.projectile_count - 1) / 2.0
 		var angle: float = deg_to_rad(FAN_ANGLE_DEGREES) * fan_steps
 		var projectile: Projectile = PROJECTILE_SCENE.instantiate()
-		projectile.setup(data, base_direction.rotated(angle))
+		projectile.setup(data, base_direction.rotated(angle), stats)
 		container.add_child(projectile)
 		# Set after add_child so the position is global, whatever the container's offset.
 		projectile.global_position = caster.global_position

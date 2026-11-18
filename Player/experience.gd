@@ -33,5 +33,6 @@ func _on_shard_collected(xp_value: int) -> void:
 		current_xp -= xp_required
 		level += 1
 		leveled_up.emit(level)
+		GameEvents.player_leveled_up.emit(level)
 		xp_required = get_xp_required()
 	xp_changed.emit(current_xp, xp_required)

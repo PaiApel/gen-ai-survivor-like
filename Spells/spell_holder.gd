@@ -5,6 +5,8 @@ extends Node
 
 @export var max_slots: int = 3
 @export var starting_spell: SpellData
+## Supplies the damage, cooldown and area multipliers every spell here uses.
+@export var stats: PlayerStats
 
 var _spells: Array[Spell] = []
 
@@ -13,6 +15,7 @@ var _spells: Array[Spell] = []
 
 func _ready() -> void:
 	assert(_caster != null, "SpellHolder must be a child of a Node2D.")
+	assert(stats != null, "SpellHolder needs a PlayerStats assigned.")
 	if starting_spell == null:
 		push_warning("SpellHolder has no starting spell.")
 	else:
@@ -25,7 +28,7 @@ func add_spell(data: SpellData) -> bool:
 		push_warning("SpellHolder is full. '%s' was not added." % data.display_name)
 		return false
 	var spell: Spell = Spell.new()
-	spell.setup(data, _caster)
+	spell.setup(data, _caster, stats)
 	add_child(spell)
 	_spells.append(spell)
 	return true

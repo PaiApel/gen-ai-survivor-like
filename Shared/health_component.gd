@@ -53,3 +53,20 @@ func take_damage(amount: float) -> void:
 	elif invulnerability_time > 0.0:
 		_invulnerability_remaining = invulnerability_time
 		set_process(true)
+
+
+## Restores up to [param amount] health, never above max health. Does nothing
+## once health is depleted.
+func heal(amount: float) -> void:
+	if current_health <= 0.0 or amount <= 0.0 or current_health >= max_health:
+		return
+	current_health = minf(current_health + amount, max_health)
+	health_changed.emit(current_health, max_health)
+
+
+## Raises max health by [param amount] and gives the same amount as current health,
+## so a max health upgrade is felt right away.
+func increase_max_health(amount: float) -> void:
+	max_health += amount
+	current_health += amount
+	health_changed.emit(current_health, max_health)
