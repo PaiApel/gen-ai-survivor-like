@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bfdmiwhpbkfve"]
+
+[ext_resource type="Script" uid="uid://bjgh05ipueip6" path="res://Spells/swing_arc.gd" id="1_arc"]
+
+[node name="SwingArc" type="Node2D" unique_id=1354091053]
+script = ExtResource("1_arc")

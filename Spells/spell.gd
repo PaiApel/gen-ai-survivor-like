@@ -19,11 +19,14 @@ func _process(delta: float) -> void:
 	_cooldown_remaining -= delta
 	if _cooldown_remaining <= 0.0:
 		var did_fire: bool = data.behavior.fire(data, _caster, _stats)
-		# Adding (not resetting) keeps the firing rhythm steady across frames.
-		_cooldown_remaining += data.cooldown * _stats.get_cooldown_multiplier()
-		# A cast that found nothing to do (no target) doesn't count as a cast.
 		if did_fire:
+			# Adding (not resetting) keeps the firing rhythm steady across frames.
+			_cooldown_remaining += data.cooldown * _stats.get_cooldown_multiplier()
 			GameEvents.spell_fired.emit(self)
+		else:
+			# Nothing to do yet (no target in reach). Stay ready and try again next
+			# frame, without piling up negative time that would cause a burst later.
+			_cooldown_remaining = 0.0
 
 
 ## Call before adding the spell to the tree.

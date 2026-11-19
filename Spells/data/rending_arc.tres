@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://d3eytknlboqqu"]
+
+[ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://b5h2x1wsvltpl" path="res://Spells/spell_behavior_swing.gd" id="2_behavior"]
+
+[sub_resource type="Resource" id="Resource_behavior"]
+script = ExtResource("2_behavior")
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Rending Arc"
+description = "A crescent of raw force tearing through the space around the player."
+behavior = SubResource("Resource_behavior")
+damage = 14.0
+cooldown = 1.2
+color = Color(1, 0.6, 0.3, 1)
