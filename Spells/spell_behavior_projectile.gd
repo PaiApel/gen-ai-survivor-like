@@ -6,6 +6,15 @@ extends SpellBehavior
 const PROJECTILE_SCENE: PackedScene = preload("res://Spells/projectile.tscn")
 const FAN_ANGLE_DEGREES: float = 12.0
 
+@export var projectile_speed: float = 400.0
+## How many enemies a projectile passes through before disappearing.
+## 0 means it disappears on the first hit.
+@export var pierce: int = 0
+
+@export_group("Level Scaling")
+## Levels that add one more pierce, for example [4].
+@export var bonus_pierce_levels: PackedInt32Array = []
+
 
 func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
 	var tree: SceneTree = caster.get_tree()
@@ -19,22 +28,30 @@ func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
 	var base_direction: Vector2 = caster.global_position.direction_to(
 			target.global_position
 	)
-	for i: int in data.projectile_count:
-		var fan_steps: float = i - (data.projectile_count - 1) / 2.0
+	for i: int in data.count:
+		var fan_steps: float = i - (data.count - 1) / 2.0
 		var angle: float = deg_to_rad(FAN_ANGLE_DEGREES) * fan_steps
 		var projectile: Projectile = PROJECTILE_SCENE.instantiate()
-		projectile.setup(data, base_direction.rotated(angle), stats)
+		projectile.setup(
+				data, base_direction.rotated(angle), projectile_speed, pierce, stats
+		)
 		container.add_child(projectile)
 		# Set after add_child so the position is global, whatever the container's offset.
 		projectile.global_position = caster.global_position
 
 
-func _find_nearest_enemy(origin: Vector2, tree: SceneTree) -> Node2D:
-	var nearest: Node2D = null
-	var nearest_distance_squared: float = INF
-	for enemy: Node2D in tree.get_nodes_in_group("enemy"):
-		var distance_squared: float = origin.distance_squared_to(enemy.global_position)
-		if distance_squared < nearest_distance_squared:
-			nearest = enemy
-			nearest_distance_squared = distance_squared
-	return nearest
+func get_count_label() -> String:
+	return "projectile"
+
+
+func get_scaled(level: int) -> SpellBehavior:
+	var scaled: SpellBehaviorProjectile = duplicate() as SpellBehaviorProjectile
+	scaled.pierce = pierce + SpellData.count_levels_up_to(bonus_pierce_levels, level)
+	return scaled
+
+
+func describe_level_gain(to_level: int) -> PackedStringArray:
+	var parts: PackedStringArray = []
+	if bonus_pierce_levels.has(to_level):
+		parts.append("+1 pierce")
+	return parts

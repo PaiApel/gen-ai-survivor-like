@@ -25,13 +25,20 @@ func _physics_process(delta: float) -> void:
 
 
 ## Applies the spell's stats and the caster's multipliers. Call before adding
-## the projectile to the tree.
-func setup(data: SpellData, direction: Vector2, stats: PlayerStats) -> void:
+## the projectile to the tree. Speed and pierce come from the projectile behavior,
+## since no other behavior has them.
+func setup(
+		data: SpellData,
+		direction: Vector2,
+		projectile_speed: float,
+		pierce: int,
+		stats: PlayerStats
+) -> void:
 	_damage = data.damage * stats.get_damage_multiplier()
-	_speed = data.projectile_speed
+	_speed = projectile_speed
 	_direction = direction
 	# Pierce counts enemies passed through, so the final hit is one more.
-	_hits_remaining = data.pierce + 1
+	_hits_remaining = pierce + 1
 	rotation = direction.angle()
 	scale = Vector2.ONE * data.area * stats.get_area_multiplier()
 	modulate = data.color

@@ -13,13 +13,10 @@ const MIN_LEVEL_COOLDOWN_FRACTION: float = 0.25
 @export var damage: float = 10.0
 ## Seconds between shots.
 @export var cooldown: float = 1.0
-@export var projectile_count: int = 1
+## How many projectiles, wisps or other units one cast makes.
+@export var count: int = 1
 ## Size multiplier for what the spell spawns.
 @export var area: float = 1.0
-@export var projectile_speed: float = 400.0
-## How many enemies a projectile passes through before disappearing.
-## Projectiles only. 0 means it disappears on the first hit.
-@export var pierce: int = 0
 @export var max_level: int = 5
 ## Placeholder tint until spells get real art.
 @export var color: Color = Color.WHITE
@@ -29,14 +26,25 @@ const MIN_LEVEL_COOLDOWN_FRACTION: float = 0.25
 @export var damage_growth_per_level: float = 0.2
 ## Fraction cut from the base cooldown for each level above 1 (0.05 is 5% per level).
 @export var cooldown_reduction_per_level: float = 0.05
-## Levels that add one more projectile (or orb), for example [3, 5].
+## Levels that add one more to [member count], for example [3, 5].
 @export var bonus_count_levels: PackedInt32Array = []
+
+
+## How many of [param levels] are at or below [param level]. Used for the "levels that
+## add one" lists, here and on behaviors.
+static func count_levels_up_to(levels: PackedInt32Array, level: int) -> int:
+	var matched: int = 0
+	for bonus_level: int in levels:
+		if bonus_level <= level:
+			matched += 1
+	return matched
 
 
 ## Returns a copy of this spell with the stats of [param level]. This resource is
 ## never changed itself: it is shared and cached, so changing it would carry a
-## spell's level over into the next run. The copy shares the same behavior resource,
-## which is safe because behaviors keep no state.
+## spell's level over into the next run. The behavior's own stats are scaled by
+## [method SpellBehavior.get_scaled], so the copy gets its own behavior and the
+## one in the .tres stays at level 1.
 func get_scaled(level: int) -> SpellData:
 	var scaled: SpellData = duplicate() as SpellData
 	var levels_gained: int = maxi(level - 1, 0)
@@ -45,13 +53,7 @@ func get_scaled(level: int) -> SpellData:
 			1.0 - cooldown_reduction_per_level * levels_gained,
 			MIN_LEVEL_COOLDOWN_FRACTION
 	)
-	scaled.projectile_count = projectile_count + _count_bonus_levels_up_to(level)
+	scaled.count = count + count_levels_up_to(bonus_count_levels, level)
+	if behavior != null:
+		scaled.behavior = behavior.get_scaled(level)
 	return scaled
-
-
-func _count_bonus_levels_up_to(level: int) -> int:
-	var count: int = 0
-	for bonus_level: int in bonus_count_levels:
-		if bonus_level <= level:
-			count += 1
-	return count

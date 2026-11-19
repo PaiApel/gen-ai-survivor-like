@@ -27,7 +27,8 @@ static func _describe_gain(data: SpellData, to_level: int) -> String:
 	if data.cooldown_reduction_per_level > 0.0:
 		parts.append("-%d%% cooldown" % roundi(data.cooldown_reduction_per_level * 100.0))
 	if data.bonus_count_levels.has(to_level):
-		parts.append("+1 projectile")
+		parts.append("+1 %s" % data.behavior.get_count_label())
+	parts.append_array(data.behavior.describe_level_gain(to_level))
 	return ", ".join(parts)
 
 
