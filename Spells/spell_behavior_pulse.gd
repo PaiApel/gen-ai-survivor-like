@@ -16,11 +16,11 @@ const PULSE_RING_SCENE: PackedScene = preload("res://Spells/pulse_ring.tscn")
 @export var radius_growth_per_level: float = 0.1
 
 
-func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
+func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> bool:
 	var container: Node = caster.get_tree().get_first_node_in_group("projectile_container")
 	if container == null:
 		push_error("No node in group 'projectile_container'. The spell can't fire.")
-		return
+		return false
 	var ring: PulseRing = PULSE_RING_SCENE.instantiate()
 	ring.setup(
 			data.damage * stats.get_damage_multiplier(),
@@ -31,6 +31,7 @@ func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
 	container.add_child(ring)
 	# Set after add_child so the position is global, whatever the container's offset.
 	ring.global_position = caster.global_position
+	return true
 
 
 func get_scaled(level: int) -> SpellBehavior:

@@ -16,15 +16,15 @@ const FAN_ANGLE_DEGREES: float = 12.0
 @export var bonus_pierce_levels: PackedInt32Array = []
 
 
-func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
+func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> bool:
 	var tree: SceneTree = caster.get_tree()
 	var target: Node2D = _find_nearest_enemy(caster.global_position, tree)
 	if target == null:
-		return
+		return false
 	var container: Node = tree.get_first_node_in_group("projectile_container")
 	if container == null:
 		push_error("No node in group 'projectile_container'. The spell can't fire.")
-		return
+		return false
 	var base_direction: Vector2 = caster.global_position.direction_to(
 			target.global_position
 	)
@@ -38,6 +38,7 @@ func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
 		container.add_child(projectile)
 		# Set after add_child so the position is global, whatever the container's offset.
 		projectile.global_position = caster.global_position
+	return true
 
 
 func get_count_label() -> String:

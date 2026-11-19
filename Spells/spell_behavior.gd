@@ -5,9 +5,12 @@ extends Resource
 
 
 ## Called by a Spell each time its cooldown finishes. [param stats] carries the
-## caster's damage and area multipliers. Subclasses override this.
-func fire(_data: SpellData, _caster: Node2D, _stats: PlayerStats) -> void:
+## caster's damage and area multipliers. Subclasses override this. Returns true if
+## the cast really happened (it found a target and spawned its effect), and false
+## if it did nothing, so effects that listen for casts don't count empty ones.
+func fire(_data: SpellData, _caster: Node2D, _stats: PlayerStats) -> bool:
 	push_warning("%s does not override fire()." % get_script().resource_path)
+	return false
 
 
 ## What one unit of [member SpellData.count] is called on level-up cards, for example
