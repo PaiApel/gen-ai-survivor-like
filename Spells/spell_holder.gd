@@ -24,7 +24,7 @@ func _ready() -> void:
 
 ## Puts [param data] in a free slot. Returns false if every slot is taken.
 func add_spell(data: SpellData) -> bool:
-	if _spells.size() >= max_slots:
+	if not has_free_slot():
 		push_warning("SpellHolder is full. '%s' was not added." % data.display_name)
 		return false
 	var spell: Spell = Spell.new()
@@ -32,6 +32,27 @@ func add_spell(data: SpellData) -> bool:
 	add_child(spell)
 	_spells.append(spell)
 	return true
+
+
+## Every spell currently held, one per occupied slot.
+func get_spells() -> Array[Spell]:
+	return _spells.duplicate()
+
+
+## Returns the held spell made from [param base_data], or null if there is none.
+func get_spell(base_data: SpellData) -> Spell:
+	for spell: Spell in _spells:
+		if spell.base_data == base_data:
+			return spell
+	return null
+
+
+func has_spell(base_data: SpellData) -> bool:
+	return get_spell(base_data) != null
+
+
+func has_free_slot() -> bool:
+	return _spells.size() < max_slots
 
 
 ## Shortens the wait for every spell's next cast by [param seconds].

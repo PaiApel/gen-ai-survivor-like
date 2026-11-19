@@ -1,9 +1,14 @@
 class_name Spell
 extends Node
 ## Runs one spell: counts down its cooldown, then triggers its behavior.
-## Created at runtime by [SpellHolder], one per occupied slot.
+## Created at runtime by [SpellHolder], one per occupied slot. The level lives
+## here, not on the shared [SpellData] resource, so it resets with every run.
 
+## The spell with the stats of its current level. Behaviors read this.
 var data: SpellData
+## The .tres this spell was made from. Never changed.
+var base_data: SpellData
+var level: int = 1
 
 var _caster: Node2D
 var _stats: PlayerStats
@@ -21,13 +26,30 @@ func _process(delta: float) -> void:
 
 ## Call before adding the spell to the tree.
 func setup(spell_data: SpellData, caster: Node2D, stats: PlayerStats) -> void:
-	data = spell_data
+	base_data = spell_data
+	data = base_data.get_scaled(level)
 	_caster = caster
 	_stats = stats
 	_cooldown_remaining = data.cooldown * _stats.get_cooldown_multiplier()
 	if data.behavior == null:
 		push_error("Spell '%s' has no behavior assigned." % data.display_name)
 		set_process(false)
+
+
+## Whether the spell has a level left to gain.
+func can_level_up() -> bool:
+	return level < base_data.max_level
+
+
+## Raises the level by one and rebuilds [member data] with the new stats. The
+## running cooldown is kept, so a level-up never delays or skips a cast. The new
+## cooldown applies from the next cast on.
+func level_up() -> void:
+	if not can_level_up():
+		push_warning("Spell '%s' is already at its max level." % base_data.display_name)
+		return
+	level += 1
+	data = base_data.get_scaled(level)
 
 
 ## Shortens the wait for the next cast by [param seconds]. It can make the spell
