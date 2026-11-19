@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cku6sljde7wni"]
+
+[ext_resource type="Script" uid="uid://dvyiqapau1tsu" path="res://Spells/pulse_ring.gd" id="1_ring"]
+
+[node name="PulseRing" type="Node2D" unique_id=402559974]
+script = ExtResource("1_ring")

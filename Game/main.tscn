@@ -19,8 +19,10 @@
 [ext_resource type="Resource" path="res://Upgrades/data/area.tres" id="17_buff_area"]
 [ext_resource type="Resource" path="res://Upgrades/data/detonation.tres" id="18_detonation"]
 [ext_resource type="Resource" path="res://Upgrades/data/recoil.tres" id="19_recoil"]
+[ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="20_kmckd"]
 [ext_resource type="Resource" path="res://Upgrades/data/mana_hunger.tres" id="20_mana_hunger"]
 [ext_resource type="Resource" path="res://Upgrades/data/breakthrough.tres" id="21_breakthrough"]
+[ext_resource type="Resource" path="res://Spells/data/overflow.tres" id="21_uvvyr"]
 [ext_resource type="Resource" uid="uid://8eyiw0malhcq" path="res://Upgrades/data/echo.tres" id="22_echo"]
 [ext_resource type="Script" uid="uid://cc7mwuu36caw1" path="res://Game/run_clock.gd" id="23_runclock"]
 
@@ -122,6 +124,7 @@ script = ExtResource("5_shardspawner")
 [node name="UpgradePool" type="Node" parent="." unique_id=164835224]
 script = ExtResource("8_pool")
 upgrades = Array[ExtResource("7_upgradedata")]([ExtResource("11_buff_hp"), ExtResource("12_buff_speed"), ExtResource("13_buff_pickup"), ExtResource("14_buff_regen"), ExtResource("15_buff_damage"), ExtResource("16_buff_cooldown"), ExtResource("17_buff_area"), ExtResource("18_detonation"), ExtResource("19_recoil"), ExtResource("20_mana_hunger"), ExtResource("21_breakthrough"), ExtResource("22_echo")])
+spells = Array[ExtResource("20_kmckd")]([ExtResource("21_uvvyr")])
 
 [node name="LevelUpController" type="Node" parent="." unique_id=230354322 node_paths=PackedStringArray("upgrade_pool", "level_up_screen")]
 script = ExtResource("9_controller")

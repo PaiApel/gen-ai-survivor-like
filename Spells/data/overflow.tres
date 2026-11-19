@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://c2gidkgmle5wq"]
+
+[ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://cbsi6beraqmy5" path="res://Spells/spell_behavior_pulse.gd" id="2_behavior"]
+
+[sub_resource type="Resource" id="Resource_behavior"]
+script = ExtResource("2_behavior")
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Overflow"
+description = "Mana bursting out of the mage in a ring."
+behavior = SubResource("Resource_behavior")
+damage = 15.0
+cooldown = 5.0
+color = Color(0.7, 0.45, 1, 1)
