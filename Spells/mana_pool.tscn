@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b45xputom5wka"]
+
+[ext_resource type="Script" uid="uid://etlg8yv0t81u" path="res://Spells/mana_pool.gd" id="1_pool"]
+
+[node name="ManaPool" type="Node2D" unique_id=743439752]
+z_index = -1
+script = ExtResource("1_pool")
