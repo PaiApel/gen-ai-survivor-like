@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://36nm1mpx4kmo"]
+
+[ext_resource type="Script" uid="uid://bcaha0tej3108" path="res://Spells/orbit_ring.gd" id="1_ring"]
+
+[node name="OrbitRing" type="Node2D" unique_id=18589199]
+z_index = 1
+script = ExtResource("1_ring")

@@ -1,7 +1,8 @@
 class_name SpellBehavior
 extends Resource
 ## Base class for what a spell does when it fires. Each behavior (Projectile,
-## Swing, Orbit, Pulse, Zone) is a small subclass that overrides [method fire].
+## Swing, Orbit, Pulse, Zone) is a small subclass that overrides [method fire], or,
+## for a behavior with no casts, [method is_continuous] and [method sync_continuous].
 
 
 ## Called by a Spell each time its cooldown finishes. [param stats] carries the
@@ -11,6 +12,21 @@ extends Resource
 func fire(_data: SpellData, _caster: Node2D, _stats: PlayerStats) -> bool:
 	push_warning("%s does not override fire()." % get_script().resource_path)
 	return false
+
+
+## True for a behavior that has no casts and no cooldown, like Orbit's wisps. It builds
+## what it needs once, when the spell is created, and updates it on each level-up
+## through [method sync_continuous]. Its spell never emits [signal GameEvents.spell_fired].
+func is_continuous() -> bool:
+	return false
+
+
+## Called by a Spell with a continuous behavior, when the spell is created and after
+## each level-up. [param spell] is the node to keep the behavior's lasting nodes under,
+## so they are freed with the spell, and [member Spell.data] has the current level's
+## stats. Subclasses that are continuous override this.
+func sync_continuous(_spell: Spell, _caster: Node2D, _stats: PlayerStats) -> void:
+	push_warning("%s does not override sync_continuous()." % get_script().resource_path)
 
 
 ## What one unit of [member SpellData.count] is called on level-up cards, for example

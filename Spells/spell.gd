@@ -1,6 +1,8 @@
 class_name Spell
 extends Node
-## Runs one spell: counts down its cooldown, then triggers its behavior.
+## Runs one spell: counts down its cooldown, then triggers its behavior. A continuous
+## behavior (Orbit) has no casts, so it has no cooldown: the spell builds it once when
+## created and updates it on each level-up.
 ## Created at runtime by [SpellHolder], one per occupied slot. The level lives
 ## here, not on the shared [SpellData] resource, so it resets with every run.
 
@@ -13,6 +15,12 @@ var level: int = 1
 var _caster: Node2D
 var _stats: PlayerStats
 var _cooldown_remaining: float = 0.0
+
+
+func _ready() -> void:
+	if _is_continuous():
+		set_process(false)
+		data.behavior.sync_continuous(self, _caster, _stats)
 
 
 func _process(delta: float) -> void:
@@ -55,6 +63,8 @@ func level_up() -> void:
 		return
 	level += 1
 	data = base_data.get_scaled(level)
+	if _is_continuous():
+		data.behavior.sync_continuous(self, _caster, _stats)
 
 
 ## Shortens the wait for the next cast by [param seconds]. It can make the spell
@@ -67,3 +77,7 @@ func reduce_cooldown(seconds: float) -> void:
 ## so effects that listen for casts (Echo) can't trigger themselves with it.
 func repeat_cast() -> void:
 	data.behavior.fire(data, _caster, _stats)
+
+
+func _is_continuous() -> bool:
+	return data.behavior != null and data.behavior.is_continuous()

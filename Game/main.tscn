@@ -27,6 +27,7 @@
 [ext_resource type="Resource" uid="uid://d3eytknlboqqu" path="res://Spells/data/rending_arc.tres" id="22_uvvyr"]
 [ext_resource type="Script" uid="uid://cc7mwuu36caw1" path="res://Game/run_clock.gd" id="23_runclock"]
 [ext_resource type="Resource" uid="uid://hkffoxxcikic" path="res://Spells/data/mana_spill.tres" id="23_w6ryp"]
+[ext_resource type="Resource" uid="uid://cph0nn2qdm8eb" path="res://Spells/data/mana_wisps.tres" id="24_ngbtd"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1280, 50)
@@ -44,6 +45,7 @@ size = Vector2(200, 720)
 script = ExtResource("1_b0md6")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=706659692]
+z_index = -10
 offset_right = 1280.0
 offset_bottom = 720.0
 color = Color(0.21568628, 0.21568628, 0.21568628, 1)
@@ -126,7 +128,7 @@ script = ExtResource("5_shardspawner")
 [node name="UpgradePool" type="Node" parent="." unique_id=164835224]
 script = ExtResource("8_pool")
 upgrades = Array[ExtResource("7_upgradedata")]([ExtResource("11_buff_hp"), ExtResource("12_buff_speed"), ExtResource("13_buff_pickup"), ExtResource("14_buff_regen"), ExtResource("15_buff_damage"), ExtResource("16_buff_cooldown"), ExtResource("17_buff_area"), ExtResource("18_detonation"), ExtResource("19_recoil"), ExtResource("20_mana_hunger"), ExtResource("21_breakthrough"), ExtResource("22_echo")])
-spells = Array[ExtResource("20_kmckd")]([ExtResource("21_uvvyr"), ExtResource("22_uvvyr"), ExtResource("23_w6ryp")])
+spells = Array[ExtResource("20_kmckd")]([ExtResource("21_uvvyr"), ExtResource("22_uvvyr"), ExtResource("23_w6ryp"), ExtResource("24_ngbtd")])
 
 [node name="LevelUpController" type="Node" parent="." unique_id=230354322 node_paths=PackedStringArray("upgrade_pool", "level_up_screen")]
 script = ExtResource("9_controller")
