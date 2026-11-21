@@ -7,12 +7,15 @@ extends UpgradeData
 var spell_data: SpellData
 
 
-## Builds the card for [param data].
-static func create(data: SpellData) -> NewSpellUpgrade:
+## Builds the card for [param data]. [param fusion_hint], if given, is added to the
+## card's text.
+static func create(data: SpellData, fusion_hint: String = "") -> NewSpellUpgrade:
 	var card: NewSpellUpgrade = NewSpellUpgrade.new()
 	card.spell_data = data
 	card.display_name = "New spell: %s" % data.display_name
 	card.description = data.description
+	if not fusion_hint.is_empty():
+		card.description += "\n%s" % fusion_hint
 	return card
 
 

@@ -8,8 +8,9 @@ extends UpgradeData
 var spell_data: SpellData
 
 
-## Builds the card for [param spell], with text for its next level.
-static func create(spell: Spell) -> SpellLevelUpgrade:
+## Builds the card for [param spell], with text for its next level. [param fusion_hint],
+## if given, is added to the card's text.
+static func create(spell: Spell, fusion_hint: String = "") -> SpellLevelUpgrade:
 	var card: SpellLevelUpgrade = SpellLevelUpgrade.new()
 	card.spell_data = spell.base_data
 	var next_level: int = spell.level + 1
@@ -17,6 +18,8 @@ static func create(spell: Spell) -> SpellLevelUpgrade:
 	card.description = "Level %d to %d\n%s" % [
 			spell.level, next_level, _describe_gain(spell.base_data, next_level)
 	]
+	if not fusion_hint.is_empty():
+		card.description += "\n%s" % fusion_hint
 	return card
 
 

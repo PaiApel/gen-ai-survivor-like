@@ -1,0 +1,21 @@
+[gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://oqajge2ovapi"]
+
+[ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
+[ext_resource type="Script" uid="uid://c5bq55hmkkvc4" path="res://Spells/spell_behavior_orbit.gd" id="2_behavior"]
+
+[sub_resource type="Resource" id="Resource_behavior"]
+script = ExtResource("2_behavior")
+orbit_radius = 120.0
+wisp_radius = 8.0
+hit_radius = 16.0
+spin_degrees_per_second = 200.0
+
+[resource]
+script = ExtResource("1_data")
+display_name = "Resonance"
+description = "Wisps circle the player, each ringing out a pulse from where it floats."
+behavior = SubResource("Resource_behavior")
+damage = 14.0
+count = 4
+color = Color(1, 0.7, 0.8, 1)
+cooldown_reduction_per_level = 0.0

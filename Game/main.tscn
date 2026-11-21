@@ -28,6 +28,13 @@
 [ext_resource type="Script" uid="uid://cc7mwuu36caw1" path="res://Game/run_clock.gd" id="23_runclock"]
 [ext_resource type="Resource" uid="uid://hkffoxxcikic" path="res://Spells/data/mana_spill.tres" id="23_w6ryp"]
 [ext_resource type="Resource" uid="uid://cph0nn2qdm8eb" path="res://Spells/data/mana_wisps.tres" id="24_ngbtd"]
+[ext_resource type="Script" uid="uid://du36rcuvrxc47" path="res://Spells/fusion_recipe.gd" id="25_recipe"]
+[ext_resource type="Resource" path="res://Spells/data/recipes/recipe_resonance.tres" id="26_rec_resonance"]
+[ext_resource type="Resource" path="res://Spells/data/recipes/recipe_comet.tres" id="27_rec_comet"]
+[ext_resource type="Resource" path="res://Spells/data/recipes/recipe_fallout.tres" id="28_rec_fallout"]
+[ext_resource type="Resource" path="res://Spells/data/recipes/recipe_rift_tear.tres" id="29_rec_rift_tear"]
+[ext_resource type="Resource" path="res://Spells/data/recipes/recipe_spiral_burst.tres" id="30_rec_spiral_burst"]
+[ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="31_bolt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1280, 50)
@@ -42,6 +49,7 @@ size = Vector2(1280, 200)
 size = Vector2(200, 720)
 
 [node name="Main" type="Node2D" unique_id=2006141022]
+position = Vector2(0, 7)
 script = ExtResource("1_b0md6")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=706659692]
@@ -128,7 +136,8 @@ script = ExtResource("5_shardspawner")
 [node name="UpgradePool" type="Node" parent="." unique_id=164835224]
 script = ExtResource("8_pool")
 upgrades = Array[ExtResource("7_upgradedata")]([ExtResource("11_buff_hp"), ExtResource("12_buff_speed"), ExtResource("13_buff_pickup"), ExtResource("14_buff_regen"), ExtResource("15_buff_damage"), ExtResource("16_buff_cooldown"), ExtResource("17_buff_area"), ExtResource("18_detonation"), ExtResource("19_recoil"), ExtResource("20_mana_hunger"), ExtResource("21_breakthrough"), ExtResource("22_echo")])
-spells = Array[ExtResource("20_kmckd")]([ExtResource("21_uvvyr"), ExtResource("22_uvvyr"), ExtResource("23_w6ryp"), ExtResource("24_ngbtd")])
+spells = Array[ExtResource("20_kmckd")]([ExtResource("21_uvvyr"), ExtResource("22_uvvyr"), ExtResource("23_w6ryp"), ExtResource("24_ngbtd"), ExtResource("31_bolt")])
+fusion_recipes = Array[ExtResource("25_recipe")]([ExtResource("26_rec_resonance"), ExtResource("27_rec_comet"), ExtResource("28_rec_fallout"), ExtResource("29_rec_rift_tear"), ExtResource("30_rec_spiral_burst")])
 
 [node name="LevelUpController" type="Node" parent="." unique_id=230354322 node_paths=PackedStringArray("upgrade_pool", "level_up_screen")]
 script = ExtResource("9_controller")

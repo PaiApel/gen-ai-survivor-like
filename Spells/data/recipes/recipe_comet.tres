@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="FusionRecipe" format=3]
+
+[ext_resource type="Script" path="res://Spells/fusion_recipe.gd" id="1_recipe"]
+[ext_resource type="Resource" uid="uid://cph0nn2qdm8eb" path="res://Spells/data/mana_wisps.tres" id="2_a"]
+[ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="3_b"]
+[ext_resource type="Resource" path="res://Spells/data/comet.tres" id="4_result"]
+
+[resource]
+script = ExtResource("1_recipe")
+spell_a = ExtResource("2_a")
+spell_b = ExtResource("3_b")
+result = ExtResource("4_result")

@@ -34,6 +34,23 @@ func add_spell(data: SpellData) -> bool:
 	return true
 
 
+## Replaces the two input spells of [param recipe] with its result, which starts at
+## level 1. Returns false and changes nothing if an input isn't held or the result
+## already is. The minimum level is checked by the card ([FuseUpgrade]), not here.
+func fuse(recipe: FusionRecipe) -> bool:
+	var spell_a: Spell = get_spell(recipe.spell_a)
+	var spell_b: Spell = get_spell(recipe.spell_b)
+	if spell_a == null or spell_b == null:
+		push_error("Can't fuse '%s': an input spell isn't held." % recipe.result.display_name)
+		return false
+	if has_spell(recipe.result):
+		push_error("Can't fuse '%s': it is already held." % recipe.result.display_name)
+		return false
+	_remove_spell(spell_a)
+	_remove_spell(spell_b)
+	return add_spell(recipe.result)
+
+
 ## Every spell currently held, one per occupied slot.
 func get_spells() -> Array[Spell]:
 	return _spells.duplicate()
@@ -59,3 +76,11 @@ func has_free_slot() -> bool:
 func reduce_cooldowns(seconds: float) -> void:
 	for spell: Spell in _spells:
 		spell.reduce_cooldown(seconds)
+
+
+func _remove_spell(spell: Spell) -> void:
+	_spells.erase(spell)
+	# Taken out of the tree now, not only queued for freeing, so a continuous spell's
+	# nodes (the wisp ring) stop hurting enemies this frame.
+	remove_child(spell)
+	spell.queue_free()
