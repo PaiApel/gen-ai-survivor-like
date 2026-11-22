@@ -1,17 +1,18 @@
 [gd_resource type="Resource" script_class="SpellData" format=3 uid="uid://cove2cpttcuvm"]
 
 [ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
-[ext_resource type="Script" uid="uid://b5h2x1wsvltpl" path="res://Spells/spell_behavior_swing.gd" id="2_behavior"]
+[ext_resource type="Script" uid="uid://qs8oax7pnsdc" path="res://Spells/spell_behavior_rift_tear.gd" id="2_behavior"]
 
 [sub_resource type="Resource" id="Resource_behavior"]
 script = ExtResource("2_behavior")
-reach = 160.0
-arc_degrees = 140.0
+reach = 140.0
+arc_degrees = 120.0
 
 [resource]
 script = ExtResource("1_data")
 display_name = "Rift Tear"
 description = "A cut that leaves a lingering scar of mana."
 behavior = SubResource("Resource_behavior")
-damage = 26.0
+damage = 16.0
+cooldown = 1.2
 color = Color(1, 0.35, 0.4, 1)

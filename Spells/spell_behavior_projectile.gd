@@ -38,6 +38,7 @@ func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> bool:
 		container.add_child(projectile)
 		# Set after add_child so the position is global, whatever the container's offset.
 		projectile.global_position = caster.global_position
+		_on_projectile_spawned(projectile, data, stats)
 	return true
 
 
@@ -56,3 +57,11 @@ func describe_level_gain(to_level: int) -> PackedStringArray:
 	if bonus_pierce_levels.has(to_level):
 		parts.append("+1 pierce")
 	return parts
+
+
+## Called for each projectile right after it is added to the tree and positioned. Does
+## nothing here. A subclass overrides it to attach something to the projectile.
+func _on_projectile_spawned(
+		_projectile: Projectile, _data: SpellData, _stats: PlayerStats
+) -> void:
+	pass

@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://dk5b7nbh28in6" path="res://Player/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://djqvmg5ddysc3" path="res://Shared/health_component.gd" id="2_health"]
 [ext_resource type="Script" uid="uid://belcu3c61mag6" path="res://Spells/spell_holder.gd" id="3_holder"]
-[ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="4_spell"]
+[ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="4_fhl08"]
 [ext_resource type="Script" uid="uid://d2ff0pslj32ls" path="res://Player/player_stats.gd" id="5_stats"]
 [ext_resource type="Script" uid="uid://x56nthwxch4b" path="res://Player/experience.gd" id="6_experience"]
 
@@ -32,7 +32,7 @@ invulnerability_time = 0.5
 
 [node name="SpellHolder" type="Node" parent="." unique_id=913006206 node_paths=PackedStringArray("stats")]
 script = ExtResource("3_holder")
-starting_spell = ExtResource("4_spell")
+starting_spell = ExtResource("4_fhl08")
 stats = NodePath("../PlayerStats")
 
 [node name="PlayerStats" type="Node" parent="." unique_id=1647325126]

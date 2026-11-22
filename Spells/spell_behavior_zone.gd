@@ -34,6 +34,7 @@ func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> bool:
 	container.add_child(pool)
 	# Set after add_child so the position is global, whatever the container's offset.
 	pool.global_position = caster.global_position
+	_on_pool_spawned(pool)
 	return true
 
 
@@ -48,3 +49,9 @@ func describe_level_gain(_to_level: int) -> PackedStringArray:
 	if duration_growth_seconds_per_level > 0.0:
 		parts.append("+%.1fs duration" % duration_growth_seconds_per_level)
 	return parts
+
+
+## Called for each pool right after it is added to the tree and positioned. Does
+## nothing here. A subclass overrides it to change how the pool behaves.
+func _on_pool_spawned(_pool: ManaPool) -> void:
+	pass

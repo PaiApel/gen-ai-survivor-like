@@ -39,6 +39,7 @@ func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> bool:
 			swing_seconds,
 			data.color
 	)
+	_on_swing_created(swing, data, stats)
 	container.add_child(swing)
 	# Set after add_child so the transform is global, whatever the container's offset.
 	swing.global_position = caster.global_position
@@ -62,3 +63,10 @@ func describe_level_gain(_to_level: int) -> PackedStringArray:
 	if arc_growth_degrees_per_level > 0.0:
 		parts.append("+%d° arc" % roundi(arc_growth_degrees_per_level))
 	return parts
+
+
+## Called for each swing after its setup and before it is added to the tree, since a
+## swing builds its lifetime when it enters the tree. Does nothing here. A subclass
+## overrides it to add something to the swing.
+func _on_swing_created(_swing: SwingArc, _data: SpellData, _stats: PlayerStats) -> void:
+	pass

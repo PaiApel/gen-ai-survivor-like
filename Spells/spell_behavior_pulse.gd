@@ -31,6 +31,7 @@ func fire(data: SpellData, caster: Node2D, stats: PlayerStats) -> bool:
 	container.add_child(ring)
 	# Set after add_child so the position is global, whatever the container's offset.
 	ring.global_position = caster.global_position
+	_on_ring_spawned(ring)
 	return true
 
 
@@ -45,3 +46,9 @@ func describe_level_gain(_to_level: int) -> PackedStringArray:
 	if radius_growth_per_level > 0.0:
 		parts.append("+%d%% radius" % roundi(radius_growth_per_level * 100.0))
 	return parts
+
+
+## Called for each ring right after it is added to the tree and positioned. Does
+## nothing here. A subclass overrides it to change the ring.
+func _on_ring_spawned(_ring: PulseRing) -> void:
+	pass

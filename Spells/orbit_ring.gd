@@ -1,10 +1,14 @@
 class_name OrbitRing
 extends Node2D
-## A ring of mana wisps circling the caster for as long as its spell exists. Created
-## and updated by [SpellBehaviorOrbit]. It follows the caster, spins, and hurts every
+## A ring of mana wisps circling a node, usually the caster, for as long as its spell
+## exists. Created and updated by [SpellBehaviorOrbit], and by [SpellBehaviorComet] for
+## the wisps that circle a bolt, where it frees itself once the bolt is gone. It
+## follows the node, spins, and hurts every
 ## enemy a wisp touches, at most once per hit interval. The damage and area
 ## multipliers are read live, so cards that change them apply immediately. Area
-## scales how far the wisps orbit, their size and their hit reach.
+## scales how far the wisps orbit, their size and their hit reach. If pulses are
+## configured, each wisp also rings out a [PulseRing] from its own position every
+## few seconds.
 
 ## Opacity of the filled outer circle, which is the hit radius.
 const OUTER_FILL_ALPHA: float = 0.2
@@ -15,6 +19,7 @@ const OUTER_OUTLINE_SEGMENTS: int = 32
 const CORE_ALPHA: float = 0.9
 ## Seconds between clean-ups of the hit timers of enemies that no longer matter.
 const PRUNE_SECONDS: float = 5.0
+const PULSE_RING_SCENE: PackedScene = preload("res://Spells/pulse_ring.tscn")
 
 var _caster: Node2D
 var _stats: PlayerStats
@@ -34,9 +39,19 @@ var _next_prune_at: float = PRUNE_SECONDS
 var _next_hit_at: Dictionary[int, float] = {}
 ## The size multiplier the wisps were last drawn at.
 var _drawn_scale: float = 1.0
+## Seconds between the pulses each wisp rings out. 0 means the wisps don't pulse.
+var _pulse_interval: float = 0.0
+var _pulse_radius: float = 80.0
+var _pulse_expand_seconds: float = 0.4
+var _pulse_damage_fraction: float = 1.0
+var _next_pulse_at: float = 0.0
 
 
 func _process(delta: float) -> void:
+	if not is_instance_valid(_caster):
+		# What the ring circled is gone, like a projectile that hit its last enemy.
+		queue_free()
+		return
 	_elapsed += delta
 	rotation = fposmod(rotation + _spin * delta, TAU)
 	global_position = _caster.global_position
@@ -45,6 +60,11 @@ func _process(delta: float) -> void:
 		_drawn_scale = size_scale
 		queue_redraw()
 	_damage_touched_enemies(size_scale)
+	if _pulse_interval > 0.0 and _elapsed >= _next_pulse_at:
+		_ring_out_pulses(size_scale)
+		# The cooldown multiplier is read live, like the other multipliers, so the
+		# Cooldown stat speeds up the pulses.
+		_next_pulse_at = _elapsed + _pulse_interval * _stats.get_cooldown_multiplier()
 	if _elapsed >= _next_prune_at:
 		_next_prune_at += PRUNE_SECONDS
 		_prune_expired_hits()
@@ -95,14 +115,55 @@ func configure(
 	queue_redraw()
 
 
-func _damage_touched_enemies(size_scale: float) -> void:
+## Sets or updates how the wisps pulse. Call right after [method configure], and again
+## on each level-up. An [param interval] of 0 turns the pulses off. The pulse timer
+## is kept when called again, so a level-up never delays or skips a pulse.
+func configure_pulses(
+		interval: float,
+		radius: float,
+		expand_seconds: float,
+		damage_fraction: float
+) -> void:
+	var was_pulsing: bool = _pulse_interval > 0.0
+	_pulse_interval = interval
+	_pulse_radius = radius
+	_pulse_expand_seconds = expand_seconds
+	_pulse_damage_fraction = damage_fraction
+	if not was_pulsing and _pulse_interval > 0.0:
+		_next_pulse_at = _elapsed + _pulse_interval
+
+
+## Rings out one pulse from each wisp's current position. A pulse stays where it
+## was made, like Overflow's ring, and hurts each enemy once as its edge passes.
+func _ring_out_pulses(size_scale: float) -> void:
+	var container: Node = get_tree().get_first_node_in_group("projectile_container")
+	if container == null:
+		push_error("No node in group 'projectile_container'. The wisps can't pulse.")
+		return
+	var damage: float = _damage * _pulse_damage_fraction * _stats.get_damage_multiplier()
+	var radius: float = _pulse_radius * size_scale
+	for wisp_position: Vector2 in _get_wisp_positions(size_scale):
+		var pulse: PulseRing = PULSE_RING_SCENE.instantiate()
+		pulse.setup(damage, radius, _pulse_expand_seconds, _color)
+		container.add_child(pulse)
+		# Set after add_child so the position is global, whatever the container's offset.
+		pulse.global_position = wisp_position
+
+
+## Where each wisp is right now, in global coordinates.
+func _get_wisp_positions(size_scale: float) -> PackedVector2Array:
 	var orbit_radius: float = _orbit_radius * size_scale
-	var reach: float = _hit_radius * size_scale
-	var reach_squared: float = reach * reach
 	var wisp_positions: PackedVector2Array = []
 	for i: int in _wisp_count:
 		var angle: float = global_rotation + TAU * i / _wisp_count
 		wisp_positions.append(global_position + Vector2.from_angle(angle) * orbit_radius)
+	return wisp_positions
+
+
+func _damage_touched_enemies(size_scale: float) -> void:
+	var reach: float = _hit_radius * size_scale
+	var reach_squared: float = reach * reach
+	var wisp_positions: PackedVector2Array = _get_wisp_positions(size_scale)
 	var damage: float = _damage * _stats.get_damage_multiplier()
 	for enemy: Enemy in get_tree().get_nodes_in_group("enemy"):
 		var id: int = enemy.get_instance_id()

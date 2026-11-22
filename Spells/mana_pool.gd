@@ -2,7 +2,8 @@ class_name ManaPool
 extends Node2D
 ## A pool of mana that hurts every enemy inside it on a steady tick for as long as it
 ## lasts. Created by [SpellBehaviorZone]. It stays where it was cast, so a moving
-## caster leaves a trail of pools. It removes itself after fading out.
+## caster leaves a trail of pools, unless it is given a drift, which makes it travel in
+## a straight line. It removes itself after fading out.
 
 const FADE_SECONDS: float = 0.3
 const RING_SEGMENTS: int = 48
@@ -14,6 +15,8 @@ var _damage: float = 0.0
 var _radius: float = 0.0
 var _duration: float = 3.0
 var _tick_seconds: float = 0.5
+## Pixels per second the pool travels, in a straight line. Zero keeps it where it landed.
+var _drift: Vector2 = Vector2.ZERO
 var _color: Color = Color.WHITE
 var _elapsed: float = 0.0
 ## Seconds since the pool landed at which the next tick happens. The first tick is
@@ -31,11 +34,14 @@ func _ready() -> void:
 
 func _process(delta: float) -> void:
 	_elapsed += delta
+	if _drift != Vector2.ZERO and _elapsed < _duration:
+		global_position += _drift * delta
 	# A loop, so one long frame can't skip ticks.
 	while _next_tick_at <= _elapsed and _next_tick_at <= _duration:
 		_damage_enemies_inside()
 		_next_tick_at += _tick_seconds
-	if _next_tick_at > _duration:
+	# Not before the duration is over, so a drifting pool keeps moving until it fades.
+	if _elapsed >= _duration:
 		set_process(false)
 
 
@@ -61,6 +67,12 @@ func setup(
 	_duration = duration
 	_tick_seconds = maxf(tick_seconds, 0.05)
 	_color = color
+
+
+## Makes the pool travel in a straight line at [param velocity] pixels per second for
+## as long as it lasts. A zero velocity keeps it where it landed.
+func set_drift(velocity: Vector2) -> void:
+	_drift = velocity
 
 
 func _damage_enemies_inside() -> void:
