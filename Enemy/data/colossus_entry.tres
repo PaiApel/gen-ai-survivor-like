@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="SpawnEntry" format=3 uid="uid://bbp5p4b15s76w"]
+
+[ext_resource type="Script" uid="uid://drt3oh5lfkmxe" path="res://Enemy/spawn_entry.gd" id="1_entry"]
+[ext_resource type="Script" uid="uid://c6gkypxjp6bid" path="res://Enemy/spawn_phase.gd" id="2_phase"]
+[ext_resource type="Resource" path="res://Enemy/data/colossus.tres" id="3_data"]
+
+[sub_resource type="Resource" id="Resource_phase1"]
+script = ExtResource("2_phase")
+start_time = 720.0
+spawn_interval = 60.0
+
+[sub_resource type="Resource" id="Resource_phase2"]
+script = ExtResource("2_phase")
+start_time = 810.0
+spawn_interval = 40.0
+
+[resource]
+script = ExtResource("1_entry")
+enemy_data = ExtResource("3_data")
+phases = Array[ExtResource("2_phase")]([SubResource("Resource_phase1"), SubResource("Resource_phase2")])

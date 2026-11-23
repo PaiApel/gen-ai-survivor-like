@@ -7,9 +7,12 @@ signal xp_changed(current_xp: int, xp_required: int)
 signal leveled_up(new_level: int)
 
 ## XP needed to go from level 1 to level 2.
-@export var base_xp: int = 8
-## How much more XP each level needs than the one before it.
-@export var xp_per_level_step: int = 4
+@export var base_xp: int = 15
+## How much more XP each level needs than the one before it, as a flat amount.
+@export var xp_per_level_step: int = 3
+## Extra XP that grows with the square of the levels gained, so late levels get
+## much steeper than early ones. 0 gives a straight line.
+@export var xp_step_growth: float = 0.6
 
 var level: int = 1
 var current_xp: int = 0
@@ -21,8 +24,14 @@ func _ready() -> void:
 
 ## XP needed to finish the current level.
 func get_xp_required() -> int:
+	var levels_gained: int = level - 1
+	var required: float = (
+			base_xp
+			+ xp_per_level_step * levels_gained
+			+ xp_step_growth * levels_gained * levels_gained
+	)
 	# Never below 1, or the level-up loop would never end with zeroed exports.
-	return maxi(base_xp + xp_per_level_step * (level - 1), 1)
+	return maxi(roundi(required), 1)
 
 
 func _on_shard_collected(xp_value: int) -> void:

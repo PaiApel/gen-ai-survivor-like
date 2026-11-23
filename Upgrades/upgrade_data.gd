@@ -6,6 +6,9 @@ extends Resource
 
 @export var display_name: String = ""
 @export_multiline var description: String = ""
+## How likely this card is to be offered compared to the others. 1.0 is normal, 2.0
+## is twice as likely, and 0 means it is never offered.
+@export var draw_weight: float = 1.0
 
 
 ## Whether this card may be offered to [param player] right now. The pool only

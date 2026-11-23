@@ -1,11 +1,14 @@
 [gd_scene format=3 uid="uid://cmqgxeehihp4e"]
 
 [ext_resource type="Script" uid="uid://2t2vy8mblilk" path="res://Game/enemy_spawner.gd" id="1_spawner"]
-[ext_resource type="PackedScene" path="res://Enemy/enemy.tscn" id="2_enemy"]
-[ext_resource type="Script" path="res://Enemy/spawn_entry.gd" id="3_entryscript"]
-[ext_resource type="Resource" path="res://Enemy/data/slime_entry.tres" id="4_slime"]
-[ext_resource type="Resource" path="res://Enemy/data/phantom_entry.tres" id="5_phantom"]
-[ext_resource type="Resource" path="res://Enemy/data/golem_entry.tres" id="6_golem"]
+[ext_resource type="PackedScene" uid="uid://c0iql1xrmea3e" path="res://Enemy/enemy.tscn" id="2_enemy"]
+[ext_resource type="Script" uid="uid://drt3oh5lfkmxe" path="res://Enemy/spawn_entry.gd" id="3_entryscript"]
+[ext_resource type="Resource" uid="uid://c6wg26830fx67" path="res://Enemy/data/slime_entry.tres" id="4_slime"]
+[ext_resource type="Resource" uid="uid://csfi0ykprt7yo" path="res://Enemy/data/phantom_entry.tres" id="5_phantom"]
+[ext_resource type="Resource" uid="uid://c5f3vhkisjwwe" path="res://Enemy/data/golem_entry.tres" id="6_golem"]
+[ext_resource type="Resource" uid="uid://cotucon1mk6oo" path="res://Enemy/data/brute_slime_entry.tres" id="7_brute"]
+[ext_resource type="Resource" uid="uid://c14tvf7uptugs" path="res://Enemy/data/wraith_entry.tres" id="8_wraith"]
+[ext_resource type="Resource" uid="uid://koodon8r077a" path="res://Enemy/data/colossus_entry.tres" id="9_colossus"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_spawn"]
 size = Vector2(200, 100)
@@ -17,7 +20,7 @@ monitoring = false
 monitorable = false
 script = ExtResource("1_spawner")
 enemy_scene = ExtResource("2_enemy")
-entries = Array[ExtResource("3_entryscript")]([ExtResource("4_slime"), ExtResource("5_phantom"), ExtResource("6_golem")])
+entries = Array[ExtResource("3_entryscript")]([ExtResource("4_slime"), ExtResource("5_phantom"), ExtResource("6_golem"), ExtResource("7_brute"), ExtResource("8_wraith"), ExtResource("9_colossus")])
 
 [node name="SpawnArea" type="CollisionShape2D" parent="." unique_id=1956297317]
 shape = SubResource("RectangleShape2D_spawn")

@@ -15,7 +15,8 @@ const MIN_COOLDOWN_MULTIPLIER: float = 0.25
 
 ## How close the player must be for shards to start flying to them, in pixels.
 @export var pickup_range: float = 120.0
-## Health restored per second.
+## Fraction of max health restored per second, so 0.01 is 1%. A fraction, not a
+## flat amount, so a max health card also makes every regen card heal more.
 @export var health_regen: float = 0.0
 
 var _move_speed_bonus: float = 0.0

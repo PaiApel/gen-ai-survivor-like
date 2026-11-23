@@ -1,10 +1,9 @@
-[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3]
+[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3 uid="uid://bwkiemyaqx3qx"]
 
-[ext_resource type="Script" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Script" uid="uid://winv2iaa4c10" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
 
 [resource]
 script = ExtResource("1_buff")
-stat = 0
-amount = 20.0
+amount = 25.0
 display_name = "Max HP"
-description = "+20 max HP and heal that much."
+description = "+25 max HP and heal that much."

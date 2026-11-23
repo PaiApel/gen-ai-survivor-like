@@ -28,7 +28,8 @@ position_smoothing_speed = 8.0
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1892581561]
 script = ExtResource("2_health")
-invulnerability_time = 0.5
+max_health = 150.0
+invulnerability_time = 0.8
 
 [node name="SpellHolder" type="Node" parent="." unique_id=913006206 node_paths=PackedStringArray("stats")]
 script = ExtResource("3_holder")

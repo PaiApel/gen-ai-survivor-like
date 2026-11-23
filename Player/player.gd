@@ -25,7 +25,7 @@ func _physics_process(delta: float) -> void:
 	)
 	velocity = direction * move_speed * stats.get_move_speed_multiplier()
 	move_and_slide()
-	health_component.heal(stats.health_regen * delta)
+	health_component.heal(stats.health_regen * health_component.max_health * delta)
 
 
 func _on_health_depleted() -> void:

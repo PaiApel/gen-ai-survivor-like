@@ -10,10 +10,10 @@
 [ext_resource type="Script" uid="uid://c7dfxdd8q55bs" path="res://Upgrades/upgrade_pool.gd" id="8_pool"]
 [ext_resource type="Script" uid="uid://dogdkv8wf1aup" path="res://Game/level_up_controller.gd" id="9_controller"]
 [ext_resource type="PackedScene" uid="uid://c3wrxsi5y3wga" path="res://UI/level_up_screen.tscn" id="10_levelup"]
-[ext_resource type="Resource" path="res://Upgrades/data/max_health.tres" id="11_buff_hp"]
+[ext_resource type="Resource" uid="uid://bwkiemyaqx3qx" path="res://Upgrades/data/max_health.tres" id="11_buff_hp"]
 [ext_resource type="Resource" path="res://Upgrades/data/move_speed.tres" id="12_buff_speed"]
 [ext_resource type="Resource" path="res://Upgrades/data/pickup_range.tres" id="13_buff_pickup"]
-[ext_resource type="Resource" path="res://Upgrades/data/health_regen.tres" id="14_buff_regen"]
+[ext_resource type="Resource" uid="uid://cp1k804eea8cb" path="res://Upgrades/data/health_regen.tres" id="14_buff_regen"]
 [ext_resource type="Resource" path="res://Upgrades/data/damage.tres" id="15_buff_damage"]
 [ext_resource type="Resource" path="res://Upgrades/data/cooldown.tres" id="16_buff_cooldown"]
 [ext_resource type="Resource" path="res://Upgrades/data/area.tres" id="17_buff_area"]
@@ -37,31 +37,30 @@
 [ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="31_bolt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
-size = Vector2(1280, 50)
+size = Vector2(1920, 50)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_f5lw1"]
-size = Vector2(50, 720)
+size = Vector2(50, 1080)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sbhkq"]
-size = Vector2(1280, 200)
+size = Vector2(1920, 200)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wi015"]
-size = Vector2(200, 720)
+size = Vector2(200, 1080)
 
 [node name="Main" type="Node2D" unique_id=2006141022]
-position = Vector2(0, 7)
 script = ExtResource("1_b0md6")
 
 [node name="ColorRect" type="ColorRect" parent="." unique_id=706659692]
 z_index = -10
-offset_right = 1280.0
-offset_bottom = 720.0
+offset_right = 1920.0
+offset_bottom = 1080.0
 color = Color(0.21568628, 0.21568628, 0.21568628, 1)
 
 [node name="Walls" type="Node2D" parent="." unique_id=603767161]
 
 [node name="TopWall" type="StaticBody2D" parent="Walls" unique_id=1878126566]
-position = Vector2(640, -25)
+position = Vector2(960, -25)
 collision_layer = 8
 collision_mask = 0
 
@@ -69,7 +68,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_jpyye")
 
 [node name="BottomWall" type="StaticBody2D" parent="Walls" unique_id=35466312]
-position = Vector2(640, 745)
+position = Vector2(960, 1105)
 collision_layer = 8
 collision_mask = 0
 
@@ -77,7 +76,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_jpyye")
 
 [node name="LeftWall" type="StaticBody2D" parent="Walls" unique_id=895230247]
-position = Vector2(-25, 360)
+position = Vector2(-25, 540)
 collision_layer = 8
 collision_mask = 0
 
@@ -85,7 +84,7 @@ collision_mask = 0
 shape = SubResource("RectangleShape2D_f5lw1")
 
 [node name="RightWall" type="StaticBody2D" parent="Walls" unique_id=1275838955]
-position = Vector2(1305, 360)
+position = Vector2(1945, 540)
 collision_layer = 8
 collision_mask = 0
 
@@ -95,7 +94,7 @@ shape = SubResource("RectangleShape2D_f5lw1")
 [node name="Shards" type="Node2D" parent="." unique_id=38863512 groups=["shard_container"]]
 
 [node name="Player" parent="." unique_id=201388482 instance=ExtResource("1_xb63x")]
-position = Vector2(640, 360)
+position = Vector2(960, 540)
 
 [node name="Projectiles" type="Node2D" parent="." unique_id=965402342 groups=["projectile_container"]]
 
@@ -104,25 +103,25 @@ position = Vector2(640, 360)
 [node name="Spawners" type="Node2D" parent="." unique_id=1379679976]
 
 [node name="EnemySpawner" parent="Spawners" unique_id=430661875 instance=ExtResource("3_aq0ho")]
-position = Vector2(640, -150)
+position = Vector2(960, -150)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_sbhkq")
 
 [node name="EnemySpawner2" parent="Spawners" unique_id=2092727722 instance=ExtResource("3_aq0ho")]
-position = Vector2(640, 870)
+position = Vector2(960, 1230)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner2" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_sbhkq")
 
 [node name="EnemySpawner3" parent="Spawners" unique_id=1379833587 instance=ExtResource("3_aq0ho")]
-position = Vector2(-150, 360)
+position = Vector2(-150, 540)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner3" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_wi015")
 
 [node name="EnemySpawner4" parent="Spawners" unique_id=306495484 instance=ExtResource("3_aq0ho")]
-position = Vector2(1430, 360)
+position = Vector2(2070, 540)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner4" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_wi015")

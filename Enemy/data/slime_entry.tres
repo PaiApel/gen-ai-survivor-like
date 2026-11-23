@@ -6,18 +6,38 @@
 
 [sub_resource type="Resource" id="Resource_phase1"]
 script = ExtResource("2_phase")
+spawn_interval = 4.0
 
 [sub_resource type="Resource" id="Resource_phase2"]
 script = ExtResource("2_phase")
-start_time = 120.0
-spawn_interval = 1.5
+start_time = 90.0
+spawn_interval = 3.0
 
 [sub_resource type="Resource" id="Resource_phase3"]
 script = ExtResource("2_phase")
-start_time = 240.0
-spawn_interval = 1.0
+start_time = 180.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_phase4"]
+script = ExtResource("2_phase")
+start_time = 270.0
+
+[sub_resource type="Resource" id="Resource_phase5"]
+script = ExtResource("2_phase")
+start_time = 330.0
+spawn_interval = 2.5
+
+[sub_resource type="Resource" id="Resource_phase6"]
+script = ExtResource("2_phase")
+start_time = 390.0
+spawn_interval = 4.0
+
+[sub_resource type="Resource" id="Resource_phase7"]
+script = ExtResource("2_phase")
+start_time = 420.0
+spawn_interval = 0.0
 
 [resource]
 script = ExtResource("1_entry")
 enemy_data = ExtResource("3_data")
-phases = Array[ExtResource("2_phase")]([SubResource("Resource_phase1"), SubResource("Resource_phase2"), SubResource("Resource_phase3")])
+phases = Array[ExtResource("2_phase")]([SubResource("Resource_phase1"), SubResource("Resource_phase2"), SubResource("Resource_phase3"), SubResource("Resource_phase4"), SubResource("Resource_phase5"), SubResource("Resource_phase6"), SubResource("Resource_phase7")])

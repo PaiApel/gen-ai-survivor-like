@@ -5,7 +5,7 @@ extends Node
 ## Spawners and the HUD find it through the group "run_clock".
 
 ## Length of a run in seconds.
-@export var duration_seconds: float = 300.0
+@export var duration_seconds: float = 900.0
 
 var elapsed_seconds: float = 0.0
 

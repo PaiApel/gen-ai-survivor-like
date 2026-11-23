@@ -6,17 +6,17 @@
 
 [sub_resource type="Resource" id="Resource_phase1"]
 script = ExtResource("2_phase")
-start_time = 150.0
+start_time = 540.0
 spawn_interval = 40.0
 
 [sub_resource type="Resource" id="Resource_phase2"]
 script = ExtResource("2_phase")
-start_time = 180.0
+start_time = 660.0
 spawn_interval = 30.0
 
 [sub_resource type="Resource" id="Resource_phase3"]
 script = ExtResource("2_phase")
-start_time = 240.0
+start_time = 780.0
 spawn_interval = 20.0
 
 [resource]
