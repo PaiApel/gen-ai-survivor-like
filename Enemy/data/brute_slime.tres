@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_data")
+display_name = "Brute Slime"
 max_health = 60.0
 move_speed = 75.0
 contact_damage = 15.0

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_data")
+display_name = "Slime"
 max_health = 20.0
 move_speed = 90.0
 contact_damage = 10.0

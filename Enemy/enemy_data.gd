@@ -2,6 +2,8 @@ class_name EnemyData
 extends Resource
 ## Stats and look of one enemy type. A new enemy is a new .tres of this resource.
 
+## Shown on the end screen's kills breakdown.
+@export var display_name: String = ""
 @export var max_health: float = 20.0
 @export var move_speed: float = 90.0
 @export var contact_damage: float = 10.0

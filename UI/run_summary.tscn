@@ -1,0 +1,74 @@
+[gd_scene format=3 uid="uid://cqtdw735f7dwx"]
+
+[ext_resource type="Script" uid="uid://mrdkw2cpuhbb" path="res://UI/run_summary.gd" id="1_summary"]
+
+[node name="RunSummary" type="PanelContainer" unique_id=1380673559]
+script = ExtResource("1_summary")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=339977586]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Content" type="VBoxContainer" parent="Margin" unique_id=848682420]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="Title" type="Label" parent="Margin/Content" unique_id=587793792]
+layout_mode = 2
+text = "Run"
+
+[node name="Grid" type="GridContainer" parent="Margin/Content" unique_id=159251251]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="TimeName" type="Label" parent="Margin/Content/Grid" unique_id=658450485]
+layout_mode = 2
+text = "Time survived"
+
+[node name="TimeValue" type="Label" parent="Margin/Content/Grid" unique_id=592861466]
+layout_mode = 2
+text = "0:00 / 0:00"
+horizontal_alignment = 2
+
+[node name="LevelName" type="Label" parent="Margin/Content/Grid" unique_id=958452761]
+layout_mode = 2
+text = "Level reached"
+
+[node name="LevelValue" type="Label" parent="Margin/Content/Grid" unique_id=71987201]
+layout_mode = 2
+text = "1"
+horizontal_alignment = 2
+
+[node name="KillsName" type="Label" parent="Margin/Content/Grid" unique_id=758822148]
+layout_mode = 2
+text = "Enemies killed"
+
+[node name="KillsValue" type="Label" parent="Margin/Content/Grid" unique_id=923525256]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="KillsToggle" type="Button" parent="Margin/Content" unique_id=1534098498]
+layout_mode = 2
+toggle_mode = true
+text = "Show kills by enemy"
+
+[node name="KillsList" type="GridContainer" parent="Margin/Content" unique_id=1753350067]
+visible = false
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="SpellsTitle" type="Label" parent="Margin/Content" unique_id=1801039354]
+layout_mode = 2
+text = "Final spells"
+
+[node name="SpellsList" type="VBoxContainer" parent="Margin/Content" unique_id=620267313]
+layout_mode = 2
+theme_override_constants/separation = 2

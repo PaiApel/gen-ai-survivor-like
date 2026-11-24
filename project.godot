@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="GenAI_Survivor_Like"
-run/main_scene="uid://q47embq3y3q1"
+run/main_scene="uid://y1k1bfnon7n4"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 

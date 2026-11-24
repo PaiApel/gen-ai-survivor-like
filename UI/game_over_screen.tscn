@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://bolydmttu0hg1"]
 
 [ext_resource type="Script" uid="uid://br8bqq2agk7jw" path="res://UI/game_over_screen.gd" id="1_screen"]
+[ext_resource type="PackedScene" path="res://UI/run_summary.tscn" id="2_run_summary"]
+[ext_resource type="PackedScene" uid="uid://cmp1fk66a4sf7" path="res://UI/build_summary.tscn" id="3_build_summary"]
 
 [node name="GameOverScreen" type="Control" unique_id=522692456]
 process_mode = 3
@@ -40,6 +42,30 @@ theme_override_font_sizes/font_size = 48
 text = "You Died"
 horizontal_alignment = 1
 
-[node name="RestartButton" type="Button" parent="Center/Content" unique_id=1688610403]
+[node name="Panels" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+theme_override_constants/separation = 24
+alignment = 1
+
+[node name="RunSummary" parent="Center/Content/Panels" instance=ExtResource("2_run_summary")]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="BuildSummary" parent="Center/Content/Panels" instance=ExtResource("3_build_summary")]
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="Buttons" type="HBoxContainer" parent="Center/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+alignment = 1
+
+[node name="RestartButton" type="Button" parent="Center/Content/Buttons" unique_id=1688610403]
+custom_minimum_size = Vector2(220, 44)
 layout_mode = 2
 text = "Restart"
+
+[node name="MainMenuButton" type="Button" parent="Center/Content/Buttons"]
+custom_minimum_size = Vector2(220, 44)
+layout_mode = 2
+text = "Main Menu"

@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_data")
+display_name = "Arcane Golem"
 max_health = 150.0
 move_speed = 45.0
 contact_damage = 25.0

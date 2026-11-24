@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_data")
+display_name = "Phantom"
 max_health = 10.0
 move_speed = 170.0
 contact_damage = 8.0

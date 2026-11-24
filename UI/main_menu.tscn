@@ -1,0 +1,103 @@
+[gd_scene format=3 uid="uid://y1k1bfnon7n4"]
+
+[ext_resource type="Script" uid="uid://b77pkr0ri1pg2" path="res://UI/main_menu.gd" id="1_menu"]
+[ext_resource type="PackedScene" uid="uid://q47embq3y3q1" path="res://Game/main.tscn" id="2_game"]
+
+[node name="MainMenu" type="Control" unique_id=336908764]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_menu")
+game_scene = ExtResource("2_game")
+
+[node name="Background" type="ColorRect" parent="." unique_id=248031287]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.07, 0.06, 0.1, 1)
+
+[node name="MenuPage" type="CenterContainer" parent="." unique_id=534973223]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="MenuPage" unique_id=832291850]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="TitleLabel" type="Label" parent="MenuPage/Content" unique_id=50231802]
+layout_mode = 2
+theme_override_font_sizes/font_size = 64
+text = "Arcane Survivor"
+horizontal_alignment = 1
+
+[node name="Spacer" type="Control" parent="MenuPage/Content" unique_id=1403072986]
+custom_minimum_size = Vector2(0, 24)
+layout_mode = 2
+
+[node name="PlayButton" type="Button" parent="MenuPage/Content" unique_id=831250809]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Play"
+
+[node name="HowToPlayButton" type="Button" parent="MenuPage/Content" unique_id=855773028]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "How to Play"
+
+[node name="ExitButton" type="Button" parent="MenuPage/Content" unique_id=390273793]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Exit"
+
+[node name="HowToPlayPage" type="CenterContainer" parent="." unique_id=2094659584]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="HowToPlayPage" unique_id=1102458041]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="HeadingLabel" type="Label" parent="HowToPlayPage/Content" unique_id=8124905]
+layout_mode = 2
+theme_override_font_sizes/font_size = 48
+text = "How to Play"
+horizontal_alignment = 1
+
+[node name="BodyLabel" type="Label" parent="HowToPlayPage/Content" unique_id=1074813585]
+custom_minimum_size = Vector2(640, 0)
+layout_mode = 2
+theme_override_font_sizes/font_size = 20
+text = "Move with WASD or the arrow keys.
+
+Your spells fire on their own, so your job is to stay alive and keep moving.
+
+Enemies drop shards when they die. Pick them up for XP, and each level-up lets you choose one of three cards.
+
+You can hold three spells. Not every pair can fuse, but when two spells that fit together are leveled high enough, a Fuse chip appears on the HUD and a Fuse card can show up.
+
+Survive until the countdown reaches zero."
+autowrap_mode = 3
+
+[node name="BackButton" type="Button" parent="HowToPlayPage/Content" unique_id=757504566]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"

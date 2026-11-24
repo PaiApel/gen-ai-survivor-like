@@ -4,6 +4,7 @@
 
 [resource]
 script = ExtResource("1_data")
+display_name = "Wraith"
 max_health = 40.0
 move_speed = 150.0
 contact_damage = 12.0
