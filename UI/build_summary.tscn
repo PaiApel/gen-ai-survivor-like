@@ -1,0 +1,112 @@
+[gd_scene format=3 uid="uid://cmp1fk66a4sf7"]
+
+[ext_resource type="Script" uid="uid://dww04alr468cj" path="res://UI/build_summary.gd" id="1_summary"]
+
+[node name="BuildSummary" type="PanelContainer" unique_id=115696140]
+script = ExtResource("1_summary")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=332066962]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="Columns" type="HBoxContainer" parent="Margin" unique_id=591118896]
+layout_mode = 2
+theme_override_constants/separation = 48
+alignment = 1
+
+[node name="StatsColumn" type="VBoxContainer" parent="Margin/Columns" unique_id=440113923]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="StatsTitle" type="Label" parent="Margin/Columns/StatsColumn" unique_id=1597614181]
+layout_mode = 2
+text = "Stats"
+
+[node name="Grid" type="GridContainer" parent="Margin/Columns/StatsColumn" unique_id=200948052]
+layout_mode = 2
+theme_override_constants/h_separation = 24
+theme_override_constants/v_separation = 2
+columns = 2
+
+[node name="MaxHealthName" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=659483667]
+layout_mode = 2
+text = "Max HP"
+
+[node name="MaxHealthValue" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1464097637]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="RegenName" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1164884764]
+layout_mode = 2
+text = "HP regen"
+
+[node name="RegenValue" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1118726793]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="MoveSpeedName" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=289452201]
+layout_mode = 2
+text = "Move speed"
+
+[node name="MoveSpeedValue" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=203580083]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="PickupRangeName" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=89946893]
+layout_mode = 2
+text = "Pickup range"
+
+[node name="PickupRangeValue" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1216243898]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="DamageName" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=610131659]
+layout_mode = 2
+text = "Damage"
+
+[node name="DamageValue" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1104643620]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="CooldownName" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1449078390]
+layout_mode = 2
+text = "Cooldown"
+
+[node name="CooldownValue" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1954543277]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="AreaName" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=440420554]
+layout_mode = 2
+text = "Area"
+
+[node name="AreaValue" type="Label" parent="Margin/Columns/StatsColumn/Grid" unique_id=1243187461]
+layout_mode = 2
+text = "0"
+horizontal_alignment = 2
+
+[node name="EffectsColumn" type="VBoxContainer" parent="Margin/Columns" unique_id=291906770]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="EffectsTitle" type="Label" parent="Margin/Columns/EffectsColumn" unique_id=1721900502]
+layout_mode = 2
+text = "Effects (hover for details)"
+
+[node name="EffectsList" type="HBoxContainer" parent="Margin/Columns/EffectsColumn" unique_id=1805123502]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="NoEffectsLabel" type="Label" parent="Margin/Columns/EffectsColumn" unique_id=411400325]
+modulate = Color(1, 1, 1, 0.5)
+layout_mode = 2
+text = "None yet"

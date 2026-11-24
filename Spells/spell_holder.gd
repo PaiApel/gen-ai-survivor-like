@@ -3,6 +3,10 @@ extends Node
 ## Owns the caster's spell slots and creates a [Spell] for each occupied slot.
 ## Must be a child of the Node2D that casts (the player).
 
+## Emitted when a spell is added or removed, and when a held spell levels up, so
+## displays (the HUD spell strip) refresh only when something changed.
+signal spells_changed
+
 @export var max_slots: int = 3
 @export var starting_spell: SpellData
 ## Supplies the damage, cooldown and area multipliers every spell here uses.
@@ -31,6 +35,9 @@ func add_spell(data: SpellData) -> bool:
 	spell.setup(data, _caster, stats)
 	add_child(spell)
 	_spells.append(spell)
+	# Passing emit as the callable forwards the spell's level-up as a holder change.
+	spell.leveled_up.connect(spells_changed.emit)
+	spells_changed.emit()
 	return true
 
 
@@ -84,3 +91,4 @@ func _remove_spell(spell: Spell) -> void:
 	# nodes (the wisp ring) stop hurting enemies this frame.
 	remove_child(spell)
 	spell.queue_free()
+	spells_changed.emit()

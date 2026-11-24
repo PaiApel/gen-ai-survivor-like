@@ -6,6 +6,9 @@ extends Node
 ## Created at runtime by [SpellHolder], one per occupied slot. The level lives
 ## here, not on the shared [SpellData] resource, so it resets with every run.
 
+## Emitted after the spell gains a level, once [member data] has been rebuilt.
+signal leveled_up
+
 ## The spell with the stats of its current level. Behaviors read this.
 var data: SpellData
 ## The .tres this spell was made from. Never changed.
@@ -65,6 +68,7 @@ func level_up() -> void:
 	data = base_data.get_scaled(level)
 	if _is_continuous():
 		data.behavior.sync_continuous(self, _caster, _stats)
+	leveled_up.emit()
 
 
 ## Shortens the wait for the next cast by [param seconds]. It can make the spell

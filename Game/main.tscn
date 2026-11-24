@@ -132,7 +132,7 @@ script = ExtResource("23_runclock")
 [node name="ShardSpawner" type="Node" parent="." unique_id=786985460]
 script = ExtResource("5_shardspawner")
 
-[node name="UpgradePool" type="Node" parent="." unique_id=164835224]
+[node name="UpgradePool" type="Node" parent="." unique_id=164835224 groups=["upgrade_pool"]]
 script = ExtResource("8_pool")
 upgrades = Array[ExtResource("7_upgradedata")]([ExtResource("11_buff_hp"), ExtResource("12_buff_speed"), ExtResource("13_buff_pickup"), ExtResource("14_buff_regen"), ExtResource("15_buff_damage"), ExtResource("16_buff_cooldown"), ExtResource("17_buff_area"), ExtResource("18_detonation"), ExtResource("19_recoil"), ExtResource("20_mana_hunger"), ExtResource("21_breakthrough"), ExtResource("22_echo")])
 spells = Array[ExtResource("20_kmckd")]([ExtResource("21_uvvyr"), ExtResource("22_uvvyr"), ExtResource("23_w6ryp"), ExtResource("24_ngbtd"), ExtResource("31_bolt")])

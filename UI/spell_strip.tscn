@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://cjrkm1rd2p6ap"]
+
+[ext_resource type="Script" uid="uid://be4unr8y2gs3o" path="res://UI/spell_strip.gd" id="1_strip"]
+[ext_resource type="PackedScene" uid="uid://b1penk7sxfkx4" path="res://UI/spell_slot.tscn" id="2_slot"]
+
+[node name="SpellStrip" type="VBoxContainer" unique_id=1693062077]
+mouse_filter = 2
+theme_override_constants/separation = 8
+script = ExtResource("1_strip")
+
+[node name="Slots" type="HBoxContainer" parent="." unique_id=85240205]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="SpellSlot1" parent="Slots" unique_id=127486538 instance=ExtResource("2_slot")]
+layout_mode = 2
+
+[node name="SpellSlot2" parent="Slots" unique_id=1744306207 instance=ExtResource("2_slot")]
+layout_mode = 2
+
+[node name="SpellSlot3" parent="Slots" unique_id=851565763 instance=ExtResource("2_slot")]
+layout_mode = 2
+
+[node name="FuseRow" type="HBoxContainer" parent="." unique_id=2094878830]
+visible = false
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8
+
+[node name="FuseLabel" type="Label" parent="FuseRow" unique_id=1004810822]
+layout_mode = 2
+text = "Fuse ready:"
+
+[node name="Chips" type="HBoxContainer" parent="FuseRow" unique_id=1039232575]
+layout_mode = 2
+mouse_filter = 2
+theme_override_constants/separation = 8

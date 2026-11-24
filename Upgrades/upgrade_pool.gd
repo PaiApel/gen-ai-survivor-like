@@ -48,6 +48,17 @@ func draw(player: Player) -> Array[UpgradeData]:
 	return offers
 
 
+## Every recipe the player could fuse right now: both inputs held at
+## [member fusion_min_level] and the result not held. It reuses [FuseUpgrade]'s own
+## availability rule, so that rule lives in one place.
+func get_ready_fusions(player: Player) -> Array[FusionRecipe]:
+	var ready: Array[FusionRecipe] = []
+	for recipe: FusionRecipe in fusion_recipes:
+		if FuseUpgrade.create(recipe, fusion_min_level).is_available(player):
+			ready.append(recipe)
+	return ready
+
+
 ## Picks one of [param candidates], each in proportion to its draw weight.
 func _pick_weighted(candidates: Array[UpgradeData]) -> UpgradeData:
 	var total_weight: float = 0.0

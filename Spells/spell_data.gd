@@ -20,6 +20,8 @@ const MIN_LEVEL_COOLDOWN_FRACTION: float = 0.25
 @export var max_level: int = 5
 ## Placeholder tint until spells get real art.
 @export var color: Color = Color.WHITE
+## Shown in the HUD spell strip. The name is shown while this is null.
+@export var icon: Texture2D
 
 @export_group("Level Scaling")
 ## Fraction of the base damage added for each level above 1 (0.2 is +20% per level).

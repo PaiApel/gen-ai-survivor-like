@@ -6,6 +6,7 @@ extends Control
 signal upgrade_chosen(upgrade: UpgradeData)
 
 @onready var _card_row: HBoxContainer = $Center/Content/Cards
+@onready var _build_summary: BuildSummary = $Center/Content/BuildSummary
 
 
 func _ready() -> void:
@@ -14,7 +15,8 @@ func _ready() -> void:
 
 
 ## Shows one card per entry in [param offers] and focuses the first, so the
-## arrow keys and Enter work. Unused cards stay hidden.
+## arrow keys and Enter work. Unused cards stay hidden. The build summary is
+## refreshed, so it shows the player's build as it is before the pick.
 func open(offers: Array[UpgradeData]) -> void:
 	var cards: Array[Node] = _card_row.get_children()
 	for i: int in cards.size():
@@ -22,6 +24,7 @@ func open(offers: Array[UpgradeData]) -> void:
 		card.visible = i < offers.size()
 		if card.visible:
 			card.show_upgrade(offers[i])
+	_build_summary.refresh()
 	show()
 	(cards[0] as UpgradeCard).grab_focus()
 

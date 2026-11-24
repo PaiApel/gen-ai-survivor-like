@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://e156qqrw8rrm" path="res://UI/level_up_screen.gd" id="1_screen"]
 [ext_resource type="PackedScene" path="res://UI/upgrade_card.tscn" id="2_card"]
+[ext_resource type="PackedScene" uid="uid://cmp1fk66a4sf7" path="res://UI/build_summary.tscn" id="3_summary"]
 
 [node name="LevelUpScreen" type="Control" unique_id=198408316]
 process_mode = 3
@@ -52,4 +53,7 @@ layout_mode = 2
 layout_mode = 2
 
 [node name="UpgradeCard3" parent="Center/Content/Cards" unique_id=882476477 instance=ExtResource("2_card")]
+layout_mode = 2
+
+[node name="BuildSummary" parent="Center/Content" instance=ExtResource("3_summary")]
 layout_mode = 2
