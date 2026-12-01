@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://rxiarcwc33lq"]
 
 [ext_resource type="Script" uid="uid://cs0r0ty37tw8q" path="res://Shard/shard.gd" id="1_shard"]
+[ext_resource type="Texture2D" uid="uid://br3ha5xohbd7d" path="res://Shard/shard.png" id="2_sprite"]
 
 [node name="Shard" type="Node2D" unique_id=219028356]
 script = ExtResource("1_shard")
 
-[node name="Body" type="Polygon2D" parent="." unique_id=1543781211]
-color = Color(0.4, 1, 0.7, 1)
-polygon = PackedVector2Array(0, -7, 5, 0, 0, 7, -5, 0)
+[node name="Sprite" type="Sprite2D" parent="." unique_id=1543781211]
+texture = ExtResource("2_sprite")
