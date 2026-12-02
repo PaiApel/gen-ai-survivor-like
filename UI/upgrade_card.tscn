@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://m7s4u8tv4emg" path="res://UI/upgrade_card.gd" id="1_card"]
 
 [node name="UpgradeCard" type="Button" unique_id=31160185]
-custom_minimum_size = Vector2(220, 200)
+custom_minimum_size = Vector2(260, 320)
+theme_type_variation = &"CardButton"
 script = ExtResource("1_card")
 
 [node name="Margin" type="MarginContainer" parent="." unique_id=157575873]
@@ -34,9 +35,11 @@ stretch_mode = 5
 
 [node name="NameLabel" type="Label" parent="Margin/Rows" unique_id=829184347]
 layout_mode = 2
+theme_type_variation = &"DisplayLabel"
 theme_override_font_sizes/font_size = 24
 text = "Upgrade"
 horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="DescriptionLabel" type="Label" parent="Margin/Rows" unique_id=2027289261]
 layout_mode = 2

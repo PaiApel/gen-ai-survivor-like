@@ -18,6 +18,7 @@ theme_override_constants/separation = 8
 
 [node name="Title" type="Label" parent="Margin/Content" unique_id=587793792]
 layout_mode = 2
+theme_type_variation = &"SectionLabel"
 text = "Run"
 
 [node name="Grid" type="GridContainer" parent="Margin/Content" unique_id=159251251]
@@ -67,6 +68,7 @@ columns = 2
 
 [node name="SpellsTitle" type="Label" parent="Margin/Content" unique_id=1801039354]
 layout_mode = 2
+theme_type_variation = &"SectionLabel"
 text = "Final spells"
 
 [node name="SpellsList" type="VBoxContainer" parent="Margin/Content" unique_id=620267313]

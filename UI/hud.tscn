@@ -3,12 +3,6 @@
 [ext_resource type="Script" uid="uid://b8x2o81httlak" path="res://UI/hud.gd" id="1_hud"]
 [ext_resource type="PackedScene" uid="uid://cjrkm1rd2p6ap" path="res://UI/spell_strip.tscn" id="2_strip"]
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp"]
-bg_color = Color(0.4, 0.85, 0.7, 1)
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health"]
-bg_color = Color(0.85, 0.2, 0.25, 1)
-
 [node name="Hud" type="Control" unique_id=189041183]
 layout_mode = 3
 anchors_preset = 15
@@ -44,6 +38,7 @@ theme_override_constants/separation = 12
 
 [node name="LevelLabel" type="Label" parent="Margin/Rows/XpRow" unique_id=1377953232]
 layout_mode = 2
+theme_type_variation = &"DisplayLabel"
 text = "Lv 1"
 
 [node name="XpBar" type="ProgressBar" parent="Margin/Rows/XpRow" unique_id=448540989]
@@ -52,11 +47,11 @@ layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 4
 mouse_filter = 2
-theme_override_styles/fill = SubResource("StyleBoxFlat_xp")
 show_percentage = false
 
 [node name="TimeLabel" type="Label" parent="Margin/Rows"]
 layout_mode = 2
+theme_type_variation = &"DisplayLabel"
 theme_override_font_sizes/font_size = 28
 text = "5:00"
 horizontal_alignment = 1
@@ -66,7 +61,7 @@ custom_minimum_size = Vector2(260, 20)
 layout_mode = 2
 size_flags_horizontal = 0
 mouse_filter = 2
-theme_override_styles/fill = SubResource("StyleBoxFlat_health")
+theme_type_variation = &"HealthBar"
 value = 100.0
 show_percentage = false
 

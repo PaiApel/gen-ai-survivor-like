@@ -23,6 +23,7 @@ theme_override_constants/separation = 6
 
 [node name="StatsTitle" type="Label" parent="Margin/Columns/StatsColumn" unique_id=1597614181]
 layout_mode = 2
+theme_type_variation = &"SectionLabel"
 text = "Stats"
 
 [node name="Grid" type="GridContainer" parent="Margin/Columns/StatsColumn" unique_id=200948052]
@@ -100,6 +101,7 @@ theme_override_constants/separation = 6
 
 [node name="EffectsTitle" type="Label" parent="Margin/Columns/EffectsColumn" unique_id=1721900502]
 layout_mode = 2
+theme_type_variation = &"SectionLabel"
 text = "Effects (hover for details)"
 
 [node name="EffectsList" type="HBoxContainer" parent="Margin/Columns/EffectsColumn" unique_id=1805123502]

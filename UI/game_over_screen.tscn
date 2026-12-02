@@ -38,6 +38,7 @@ theme_override_constants/separation = 24
 
 [node name="TitleLabel" type="Label" parent="Center/Content" unique_id=1366010969]
 layout_mode = 2
+theme_type_variation = &"DisplayLabel"
 theme_override_font_sizes/font_size = 48
 text = "You Died"
 horizontal_alignment = 1

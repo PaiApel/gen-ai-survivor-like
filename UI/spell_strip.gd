@@ -64,6 +64,7 @@ func _refresh_fusions() -> void:
 ## The number of chips changes at runtime, so they are built here and not in the scene.
 func _build_chip(text: String) -> PanelContainer:
 	var chip: PanelContainer = PanelContainer.new()
+	chip.theme_type_variation = &"ChipPanel"
 	chip.mouse_filter = Control.MOUSE_FILTER_IGNORE
 	var label: Label = Label.new()
 	label.text = text
