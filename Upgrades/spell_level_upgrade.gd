@@ -13,6 +13,7 @@ var spell_data: SpellData
 static func create(spell: Spell, fusion_hint: String = "") -> SpellLevelUpgrade:
 	var card: SpellLevelUpgrade = SpellLevelUpgrade.new()
 	card.spell_data = spell.base_data
+	card.icon = spell.base_data.icon
 	var next_level: int = spell.level + 1
 	card.display_name = "Upgrade %s" % spell.base_data.display_name
 	card.description = "Level %d to %d\n%s" % [

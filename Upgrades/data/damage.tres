@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3]
+[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3 uid="uid://bas3ncl16sob"]
 
-[ext_resource type="Script" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Script" uid="uid://winv2iaa4c10" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Texture2D" uid="uid://dg2s6mtl3dsm6" path="res://Assets/Icons/stat_damage.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_buff")
@@ -8,3 +9,4 @@ stat = 4
 amount = 0.15
 display_name = "Damage"
 description = "+15% damage on all spells."
+icon = ExtResource("2_icon")

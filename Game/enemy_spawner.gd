@@ -7,6 +7,7 @@ extends Area2D
 ## with one entry. Place several in a level and resize each in the editor.
 ## Enemies are added to the node in group "enemy_container".
 
+## Fallback for entries whose [EnemyData] has no scene of its own.
 @export var enemy_scene: PackedScene
 @export var entries: Array[SpawnEntry] = []
 ## No spawn happens while this many enemies are alive. The count covers every
@@ -78,7 +79,10 @@ func _find_problem() -> String:
 func _spawn(entry: SpawnEntry) -> void:
 	# At the cap the spawn is skipped, not postponed, so the schedule keeps its pace.
 	if _enemy_container.get_child_count() < max_enemies:
-		var enemy: Enemy = enemy_scene.instantiate()
+		var scene_to_spawn: PackedScene = enemy_scene
+		if entry.enemy_data.scene != null:
+			scene_to_spawn = entry.enemy_data.scene
+		var enemy: Enemy = scene_to_spawn.instantiate()
 		enemy.data = entry.enemy_data
 		_enemy_container.add_child(enemy)
 		enemy.global_position = _random_spawn_position()

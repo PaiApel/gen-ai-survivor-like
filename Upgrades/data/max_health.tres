@@ -1,9 +1,11 @@
 [gd_resource type="Resource" script_class="StatBuffUpgrade" format=3 uid="uid://bwkiemyaqx3qx"]
 
 [ext_resource type="Script" uid="uid://winv2iaa4c10" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Texture2D" uid="uid://t3g4y2ib4rhn" path="res://Assets/Icons/stat_max_hp.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_buff")
 amount = 25.0
 display_name = "Max HP"
 description = "+25 max HP and heal that much."
+icon = ExtResource("2_icon")

@@ -11,6 +11,7 @@ signal died
 @onready var stats: PlayerStats = $PlayerStats
 @onready var experience: Experience = $Experience
 @onready var spell_holder: SpellHolder = $SpellHolder
+@onready var sprite: AnimatedSprite2D = $Sprite
 
 
 func _ready() -> void:
@@ -25,7 +26,25 @@ func _physics_process(delta: float) -> void:
 	)
 	velocity = direction * move_speed * stats.get_move_speed_multiplier()
 	move_and_slide()
+	_update_animation(direction)
 	health_component.heal(stats.health_regen * health_component.max_health * delta)
+
+
+func _update_animation(direction: Vector2) -> void:
+	# The mage faces right. He keeps his last facing while standing still.
+	if direction.x != 0.0:
+		sprite.flip_h = direction.x < 0.0
+	var animation: StringName = &"walk" if direction != Vector2.ZERO else &"idle"
+	if sprite.animation != animation:
+		sprite.play(animation)
+
+
+## Plays the death animation and returns when it ends. Call it while the tree is
+## paused: the sprite is set to keep animating through the pause.
+func play_death() -> void:
+	sprite.process_mode = Node.PROCESS_MODE_ALWAYS
+	sprite.play(&"death")
+	await sprite.animation_finished
 
 
 func _on_health_depleted() -> void:

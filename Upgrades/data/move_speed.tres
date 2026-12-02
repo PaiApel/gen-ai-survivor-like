@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3]
+[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3 uid="uid://80eys6abn0x4"]
 
-[ext_resource type="Script" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Script" uid="uid://winv2iaa4c10" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Texture2D" uid="uid://dhjckx7ejvqed" path="res://Assets/Icons/stat_move_speed.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_buff")
@@ -8,3 +9,4 @@ stat = 1
 amount = 0.15
 display_name = "Move Speed"
 description = "+15% move speed."
+icon = ExtResource("2_icon")

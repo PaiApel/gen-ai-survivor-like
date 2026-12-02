@@ -16,6 +16,7 @@ static func create(fusion_recipe: FusionRecipe, min_spell_level: int) -> FuseUpg
 	var card: FuseUpgrade = FuseUpgrade.new()
 	card.recipe = fusion_recipe
 	card.min_level = min_spell_level
+	card.icon = fusion_recipe.result.icon
 	card.display_name = "Fuse: %s" % fusion_recipe.result.display_name
 	card.description = "%s + %s\n%s" % [
 			fusion_recipe.spell_a.display_name,

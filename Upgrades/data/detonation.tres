@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="EffectUpgrade" format=3]
+[gd_resource type="Resource" script_class="EffectUpgrade" format=3 uid="uid://7f2es5c0yamg"]
 
-[ext_resource type="Script" path="res://Upgrades/effect_upgrade.gd" id="1_card"]
-[ext_resource type="PackedScene" path="res://Upgrades/Effects/detonation_effect.tscn" id="2_effect"]
+[ext_resource type="Script" uid="uid://vfdiuy68rfsy" path="res://Upgrades/effect_upgrade.gd" id="1_card"]
+[ext_resource type="PackedScene" uid="uid://dha64ps5tnhrn" path="res://Upgrades/Effects/detonation_effect.tscn" id="2_effect"]
+[ext_resource type="Texture2D" uid="uid://l1rq6agyu1wp" path="res://Assets/Icons/effect_detonation.png" id="3_icon"]
 
 [resource]
 script = ExtResource("1_card")
 effect_scene = ExtResource("2_effect")
 display_name = "Detonation"
 description = "Every 10th kill, the slain enemy explodes and hurts nearby enemies."
+icon = ExtResource("3_icon")

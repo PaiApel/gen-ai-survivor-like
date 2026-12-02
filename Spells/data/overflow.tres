@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://cbsi6beraqmy5" path="res://Spells/spell_behavior_pulse.gd" id="2_behavior"]
+[ext_resource type="Texture2D" uid="uid://c72ix5jq3aau3" path="res://Assets/Icons/spell_overflow.png" id="3_icon"]
 
 [sub_resource type="Resource" id="Resource_behavior"]
 script = ExtResource("2_behavior")
@@ -14,3 +15,4 @@ behavior = SubResource("Resource_behavior")
 damage = 15.0
 cooldown = 5.0
 color = Color(0.7, 0.45, 1, 1)
+icon = ExtResource("3_icon")

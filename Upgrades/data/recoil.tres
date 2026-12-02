@@ -1,10 +1,12 @@
-[gd_resource type="Resource" script_class="EffectUpgrade" format=3]
+[gd_resource type="Resource" script_class="EffectUpgrade" format=3 uid="uid://7l5m3d7np3bl"]
 
-[ext_resource type="Script" path="res://Upgrades/effect_upgrade.gd" id="1_card"]
-[ext_resource type="PackedScene" path="res://Upgrades/Effects/recoil_effect.tscn" id="2_effect"]
+[ext_resource type="Script" uid="uid://vfdiuy68rfsy" path="res://Upgrades/effect_upgrade.gd" id="1_card"]
+[ext_resource type="PackedScene" uid="uid://crtdcah3ex5ul" path="res://Upgrades/Effects/recoil_effect.tscn" id="2_effect"]
+[ext_resource type="Texture2D" uid="uid://t1tnyal0ibls" path="res://Assets/Icons/effect_recoil.png" id="3_icon"]
 
 [resource]
 script = ExtResource("1_card")
 effect_scene = ExtResource("2_effect")
 display_name = "Recoil"
 description = "Taking a hit gives +30% damage for 3 seconds."
+icon = ExtResource("3_icon")

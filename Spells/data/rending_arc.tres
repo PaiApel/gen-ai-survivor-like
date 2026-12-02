@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://b5h2x1wsvltpl" path="res://Spells/spell_behavior_swing.gd" id="2_behavior"]
+[ext_resource type="Texture2D" uid="uid://ba05gwh4saur5" path="res://Assets/Icons/spell_rending_arc.png" id="3_icon"]
 
 [sub_resource type="Resource" id="Resource_behavior"]
 script = ExtResource("2_behavior")
@@ -14,3 +15,4 @@ behavior = SubResource("Resource_behavior")
 damage = 14.0
 cooldown = 1.2
 color = Color(1, 0.6, 0.3, 1)
+icon = ExtResource("3_icon")

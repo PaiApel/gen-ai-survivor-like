@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://vl0o5ayi2u8n" path="res://Spells/spell_behavior_projectile.gd" id="2_behavior"]
+[ext_resource type="Texture2D" uid="uid://buiabpm5hry7u" path="res://Assets/Icons/spell_arcane_bolt.png" id="3_icon"]
 
 [sub_resource type="Resource" id="Resource_behavior"]
 script = ExtResource("2_behavior")
@@ -13,4 +14,5 @@ description = "A compact lance of mana fired at the nearest enemy."
 behavior = SubResource("Resource_behavior")
 cooldown = 0.8
 color = Color(0.4, 0.8, 1, 1)
+icon = ExtResource("3_icon")
 bonus_count_levels = [3, 5]

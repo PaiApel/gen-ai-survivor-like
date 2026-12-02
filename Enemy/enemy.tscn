@@ -18,8 +18,8 @@ script = ExtResource("1_enemy")
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=373483307]
 shape = SubResource("CircleShape2D_body")
 
-[node name="Body" type="Polygon2D" parent="." unique_id=816511322]
-polygon = PackedVector2Array(-12, -12, 12, -12, 12, 12, -12, 12)
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=816511322]
+scale = Vector2(0.35, 0.35)
 
 [node name="HealthComponent" type="Node" parent="." unique_id=2037906800]
 script = ExtResource("2_health")

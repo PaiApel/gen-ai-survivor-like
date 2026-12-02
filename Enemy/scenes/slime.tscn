@@ -1,0 +1,22 @@
+[gd_scene format=3]
+
+[ext_resource type="PackedScene" uid="uid://c0iql1xrmea3e" path="res://Enemy/enemy.tscn" id="1_enemy"]
+[ext_resource type="SpriteFrames" path="res://Assets/SpriteFrames/slime_frames.tres" id="2_frames"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 18.0
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
+radius = 20.0
+
+[node name="Slime" instance=ExtResource("1_enemy")]
+
+[node name="CollisionShape2D" parent="." index="0"]
+shape = SubResource("CircleShape2D_body")
+
+[node name="Sprite" parent="." index="1"]
+sprite_frames = ExtResource("2_frames")
+offset = Vector2(0, -32)
+
+[node name="CollisionShape2D" parent="ContactArea" index="0"]
+shape = SubResource("CircleShape2D_contact")

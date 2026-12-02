@@ -6,8 +6,8 @@ extends Resource
 
 @export var display_name: String = ""
 @export_multiline var description: String = ""
-## Shown next to the name where a card is listed (the level-up screen's effect row).
-## The name is shown while this is null.
+## Shown on the level-up card above its name, and in the build summary's effect
+## row. The row shows the name while this is null, and the card leaves the icon out.
 @export var icon: Texture2D
 ## How likely this card is to be offered compared to the others. 1.0 is normal, 2.0
 ## is twice as likely, and 0 means it is never offered.

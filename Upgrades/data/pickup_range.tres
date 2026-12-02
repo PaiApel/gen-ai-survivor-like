@@ -1,6 +1,7 @@
-[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3]
+[gd_resource type="Resource" script_class="StatBuffUpgrade" format=3 uid="uid://2sdm6ic3o25o"]
 
-[ext_resource type="Script" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Script" uid="uid://winv2iaa4c10" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Texture2D" uid="uid://bupask0y0p47h" path="res://Assets/Icons/stat_pickup_range.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_buff")
@@ -8,3 +9,4 @@ stat = 2
 amount = 40.0
 display_name = "Pickup Range"
 description = "Shards are pulled in from +40 further away."
+icon = ExtResource("2_icon")

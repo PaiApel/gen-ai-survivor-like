@@ -2,9 +2,11 @@
 
 [ext_resource type="Script" uid="uid://vfdiuy68rfsy" path="res://Upgrades/effect_upgrade.gd" id="1_card"]
 [ext_resource type="PackedScene" uid="uid://crlicct4gkqac" path="res://Upgrades/Effects/echo_effect.tscn" id="2_effect"]
+[ext_resource type="Texture2D" uid="uid://braeut5huqrox" path="res://Assets/Icons/effect_echo.png" id="3_icon"]
 
 [resource]
 script = ExtResource("1_card")
 effect_scene = ExtResource("2_effect")
 display_name = "Echo"
 description = "Every 5th cast repeats a moment later, for free."
+icon = ExtResource("3_icon")

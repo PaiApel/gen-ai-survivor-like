@@ -1,6 +1,7 @@
 [gd_resource type="Resource" script_class="StatBuffUpgrade" format=3 uid="uid://cp1k804eea8cb"]
 
 [ext_resource type="Script" uid="uid://winv2iaa4c10" path="res://Upgrades/stat_buff_upgrade.gd" id="1_buff"]
+[ext_resource type="Texture2D" uid="uid://b8jjbsts4hgwi" path="res://Assets/Icons/stat_hp_regen.png" id="2_icon"]
 
 [resource]
 script = ExtResource("1_buff")
@@ -8,3 +9,4 @@ stat = 3
 amount = 0.01
 display_name = "HP Regen"
 description = "Heal +1% of max HP every second."
+icon = ExtResource("2_icon")

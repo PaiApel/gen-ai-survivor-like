@@ -7,31 +7,44 @@ extends Node2D
 ## scenes holding each other is a reference loop Godot rejects.
 const MAIN_MENU_SCENE_UID: String = "uid://y1k1bfnon7n4"
 
+## Set once the run ends, so a second ending in the same moment (the mage dying as
+## the clock runs out, or two hits landing together) cannot open the screen twice.
+var _is_run_over: bool = false
+var _player: Player
+
 @onready var _game_over_screen: GameOverScreen = $UI/GameOverScreen
 
 
 func _ready() -> void:
-	var player: Player = get_tree().get_first_node_in_group("player") as Player
-	if player == null:
+	_player = get_tree().get_first_node_in_group("player") as Player
+	if _player == null:
 		push_error("Main found no node in group 'player'. Game over will not trigger.")
 	else:
-		player.died.connect(_on_player_died)
+		_player.died.connect(_on_player_died)
 	GameEvents.run_won.connect(_on_run_won)
 	_game_over_screen.restart_requested.connect(_on_restart_requested)
 	_game_over_screen.menu_requested.connect(_on_menu_requested)
 
 
-func _end_run(title_text: String) -> void:
+## Stops the world for the end screen. Returns false when the run already ended.
+func _stop_run() -> bool:
+	if _is_run_over:
+		return false
+	_is_run_over = true
 	get_tree().paused = true
-	_game_over_screen.open(title_text)
+	return true
 
 
 func _on_player_died() -> void:
-	_end_run("You Died")
+	if _stop_run():
+		# The world is frozen, but the mage still plays his death before the screen opens.
+		await _player.play_death()
+		_game_over_screen.open("You Died")
 
 
 func _on_run_won() -> void:
-	_end_run("You Survived")
+	if _stop_run():
+		_game_over_screen.open("You Survived")
 
 
 func _on_restart_requested() -> void:

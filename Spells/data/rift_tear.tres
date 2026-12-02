@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="1_data"]
 [ext_resource type="Script" uid="uid://qs8oax7pnsdc" path="res://Spells/spell_behavior_rift_tear.gd" id="2_behavior"]
+[ext_resource type="Texture2D" uid="uid://b3nfjgdmswojo" path="res://Assets/Icons/fused_rift_tear.png" id="3_icon"]
 
 [sub_resource type="Resource" id="Resource_behavior"]
 script = ExtResource("2_behavior")
@@ -16,3 +17,4 @@ behavior = SubResource("Resource_behavior")
 damage = 16.0
 cooldown = 1.2
 color = Color(1, 0.35, 0.4, 1)
+icon = ExtResource("3_icon")

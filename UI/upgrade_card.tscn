@@ -24,6 +24,14 @@ layout_mode = 2
 mouse_filter = 2
 theme_override_constants/separation = 16
 
+[node name="Icon" type="TextureRect" parent="Margin/Rows" unique_id=1647828851]
+custom_minimum_size = Vector2(64, 64)
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 2
+expand_mode = 1
+stretch_mode = 5
+
 [node name="NameLabel" type="Label" parent="Margin/Rows" unique_id=829184347]
 layout_mode = 2
 theme_override_font_sizes/font_size = 24

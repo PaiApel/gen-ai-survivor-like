@@ -1,0 +1,84 @@
+[gd_resource type="SpriteFrames" format=3]
+
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Idle/Mage_Idle_01.png" id="1_i1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Idle/Mage_Idle_02.png" id="2_i2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Idle/Mage_Idle_03.png" id="3_i3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Idle/Mage_Idle_04.png" id="4_i4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Walk/Mage_Walk_01.png" id="5_w1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Walk/Mage_Walk_02.png" id="6_w2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Walk/Mage_Walk_03.png" id="7_w3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Walk/Mage_Walk_04.png" id="8_w4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_01.png" id="9_d1"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_02.png" id="10_d2"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_03.png" id="11_d3"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_04.png" id="12_d4"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_05.png" id="13_d5"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_06.png" id="14_d6"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_07.png" id="15_d7"]
+[ext_resource type="Texture2D" path="res://Assets/Sprites/Mage/Death/Mage_Death_08.png" id="16_d8"]
+
+[resource]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("9_d1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_d2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_d3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_d4")
+}, {
+"duration": 1.0,
+"texture": ExtResource("13_d5")
+}, {
+"duration": 1.0,
+"texture": ExtResource("14_d6")
+}, {
+"duration": 1.0,
+"texture": ExtResource("15_d7")
+}, {
+"duration": 1.0,
+"texture": ExtResource("16_d8")
+}],
+"loop": false,
+"name": &"death",
+"speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_i1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_i2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_i3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_i4")
+}],
+"loop": true,
+"name": &"idle",
+"speed": 4.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("5_w1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_w2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_w3")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_w4")
+}],
+"loop": true,
+"name": &"walk",
+"speed": 8.0
+}]
