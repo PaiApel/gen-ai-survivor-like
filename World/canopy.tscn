@@ -1,0 +1,13 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" uid="uid://d8nwcq2c4u2h" path="res://World/canopy.gd" id="1_canopy"]
+[ext_resource type="Texture2D" uid="uid://yeh5y3nqdntb" path="res://World/canopy_interior.png" id="2_interior"]
+[ext_resource type="Texture2D" uid="uid://bqf6he6mbs03q" path="res://World/canopy_edge.png" id="3_edge"]
+[ext_resource type="Texture2D" uid="uid://xjjk4i7vyg36" path="res://World/canopy_corner.png" id="4_corner"]
+
+[node name="Canopy" type="Node2D"]
+z_index = 10
+script = ExtResource("1_canopy")
+interior_texture = ExtResource("2_interior")
+edge_texture = ExtResource("3_edge")
+corner_texture = ExtResource("4_corner")

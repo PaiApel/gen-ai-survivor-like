@@ -35,7 +35,9 @@
 [ext_resource type="Resource" path="res://Spells/data/recipes/recipe_rift_tear.tres" id="29_rec_rift_tear"]
 [ext_resource type="Resource" path="res://Spells/data/recipes/recipe_spiral_burst.tres" id="30_rec_spiral_burst"]
 [ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="31_bolt"]
-[ext_resource type="Script" path="res://Game/run_stats.gd" id="32_runstats"]
+[ext_resource type="Script" uid="uid://brf4wj5l2q4fv" path="res://Game/run_stats.gd" id="32_runstats"]
+[ext_resource type="PackedScene" path="res://World/canopy.tscn" id="33_canopy"]
+[ext_resource type="Texture2D" uid="uid://x0ckuiqw1x2j" path="res://World/floor_tile.png" id="34_floor"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_jpyye"]
 size = Vector2(1920, 50)
@@ -44,19 +46,56 @@ size = Vector2(1920, 50)
 size = Vector2(50, 1080)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_sbhkq"]
-size = Vector2(1920, 200)
+size = Vector2(1920, 120)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_wi015"]
-size = Vector2(200, 1080)
+size = Vector2(120, 1080)
 
 [node name="Main" type="Node2D" unique_id=2006141022]
 script = ExtResource("1_b0md6")
 
-[node name="ColorRect" type="ColorRect" parent="." unique_id=706659692]
+[node name="Floor" type="Sprite2D" parent="." unique_id=706659692]
 z_index = -10
-offset_right = 1920.0
+texture_repeat = 2
+position = Vector2(-400, -400)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("34_floor")
+centered = false
+region_enabled = true
+region_rect = Rect2(0, 0, 5440, 3760)
+
+[node name="MarginShade" type="Node2D" parent="." unique_id=1720280476]
+z_index = -9
+
+[node name="Top" type="ColorRect" parent="MarginShade" unique_id=1629867831]
+offset_left = -400.0
+offset_top = -400.0
+offset_right = 2320.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Bottom" type="ColorRect" parent="MarginShade" unique_id=958398225]
+offset_left = -400.0
+offset_top = 1080.0
+offset_right = 2320.0
+offset_bottom = 1480.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Left" type="ColorRect" parent="MarginShade" unique_id=1280602359]
+offset_left = -400.0
 offset_bottom = 1080.0
-color = Color(0.21568628, 0.21568628, 0.21568628, 1)
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Right" type="ColorRect" parent="MarginShade" unique_id=389547027]
+offset_left = 1920.0
+offset_right = 2320.0
+offset_bottom = 1080.0
+mouse_filter = 2
+color = Color(0, 0, 0, 0.3)
+
+[node name="Canopy" parent="." unique_id=227096540 instance=ExtResource("33_canopy")]
 
 [node name="Walls" type="Node2D" parent="." unique_id=603767161]
 
@@ -104,25 +143,25 @@ position = Vector2(960, 540)
 [node name="Spawners" type="Node2D" parent="." unique_id=1379679976]
 
 [node name="EnemySpawner" parent="Spawners" unique_id=430661875 instance=ExtResource("3_aq0ho")]
-position = Vector2(960, -150)
+position = Vector2(960, -298)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_sbhkq")
 
 [node name="EnemySpawner2" parent="Spawners" unique_id=2092727722 instance=ExtResource("3_aq0ho")]
-position = Vector2(960, 1230)
+position = Vector2(960, 1378)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner2" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_sbhkq")
 
 [node name="EnemySpawner3" parent="Spawners" unique_id=1379833587 instance=ExtResource("3_aq0ho")]
-position = Vector2(-150, 540)
+position = Vector2(-390, 540)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner3" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_wi015")
 
 [node name="EnemySpawner4" parent="Spawners" unique_id=306495484 instance=ExtResource("3_aq0ho")]
-position = Vector2(2070, 540)
+position = Vector2(2310, 540)
 
 [node name="SpawnArea" parent="Spawners/EnemySpawner4" index="0" unique_id=1956297317]
 shape = SubResource("RectangleShape2D_wi015")
@@ -133,7 +172,7 @@ script = ExtResource("23_runclock")
 [node name="ShardSpawner" type="Node" parent="." unique_id=786985460]
 script = ExtResource("5_shardspawner")
 
-[node name="RunStats" type="Node" parent="." groups=["run_stats"]]
+[node name="RunStats" type="Node" parent="." unique_id=2014438162 groups=["run_stats"]]
 script = ExtResource("32_runstats")
 
 [node name="UpgradePool" type="Node" parent="." unique_id=164835224 groups=["upgrade_pool"]]
