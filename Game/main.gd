@@ -1,6 +1,7 @@
 extends Node2D
 ## Runs one play session: ends it when the player dies or the run clock runs
-## out, and handles restart and the return to the main menu.
+## out, handles restart and the return to the main menu, and hides the mouse cursor
+## except while a screen that needs it is open.
 
 ## UID of the main menu scene. A UID survives the file being moved or renamed. It is
 ## a string and not a PackedScene because the menu already holds this scene, and two
@@ -13,6 +14,7 @@ var _is_run_over: bool = false
 var _player: Player
 
 @onready var _game_over_screen: GameOverScreen = $UI/GameOverScreen
+@onready var _level_up_screen: LevelUpScreen = $UI/LevelUpScreen
 
 
 func _ready() -> void:
@@ -24,6 +26,14 @@ func _ready() -> void:
 	GameEvents.run_won.connect(_on_run_won)
 	_game_over_screen.restart_requested.connect(_on_restart_requested)
 	_game_over_screen.menu_requested.connect(_on_menu_requested)
+	_level_up_screen.visibility_changed.connect(_update_cursor)
+	_game_over_screen.visibility_changed.connect(_update_cursor)
+	_update_cursor()
+
+
+func _exit_tree() -> void:
+	# The main menu and any later scene need the cursor, so give it back on the way out.
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 
 
 ## Stops the world for the end screen. Returns false when the run already ended.
@@ -33,6 +43,13 @@ func _stop_run() -> bool:
 	_is_run_over = true
 	get_tree().paused = true
 	return true
+
+
+## Shows the mouse cursor only while the level-up cards or the end screen are open,
+## and hides it during play. Hidden, not captured, so it still moves freely.
+func _update_cursor() -> void:
+	var needs_cursor: bool = _level_up_screen.visible or _game_over_screen.visible
+	Input.mouse_mode = Input.MOUSE_MODE_VISIBLE if needs_cursor else Input.MOUSE_MODE_HIDDEN
 
 
 func _on_player_died() -> void:
