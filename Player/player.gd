@@ -49,6 +49,7 @@ func play_death() -> void:
 
 func _on_health_depleted() -> void:
 	died.emit()
+	GameEvents.player_died.emit()
 
 
 func _on_damaged(amount: float) -> void:

@@ -1,31 +1,40 @@
-[gd_scene format=3]
+[gd_scene format=3 uid="uid://bgtaekt6p5mau"]
 
 [ext_resource type="PackedScene" uid="uid://c0iql1xrmea3e" path="res://Enemy/enemy.tscn" id="1_enemy"]
 [ext_resource type="SpriteFrames" path="res://Assets/SpriteFrames/golem_frames.tres" id="2_frames"]
-[ext_resource type="Shader" path="res://Assets/Shaders/glow.gdshader" id="3_glow"]
+[ext_resource type="Shader" uid="uid://cfe5s7u7jpmo0" path="res://Assets/Shaders/glow.gdshader" id="3_glow"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
+radius = 23.0
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_glow"]
 shader = ExtResource("3_glow")
 shader_parameter/glow_color_a = Vector3(0.960784, 0.215686, 0.992157)
 shader_parameter/glow_color_b = Vector3(0.996078, 0.815686, 0.992157)
+shader_parameter/glow_color_c = Vector3(-1, -1, -1)
+shader_parameter/tolerance = 0.2
 shader_parameter/strength = 0.6
 shader_parameter/speed = 2.5
-
-[sub_resource type="CircleShape2D" id="CircleShape2D_body"]
-radius = 23.0
+shader_parameter/phase = 0.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_contact"]
 radius = 25.0
 
-[node name="Golem" instance=ExtResource("1_enemy")]
+[node name="Golem" unique_id=1283129615 instance=ExtResource("1_enemy")]
 
-[node name="CollisionShape2D" parent="." index="0"]
+[node name="CollisionShape2D" parent="." index="0" unique_id=373483307]
+position = Vector2(0, -35)
 shape = SubResource("CircleShape2D_body")
 
-[node name="Sprite" parent="." index="1"]
-sprite_frames = ExtResource("2_frames")
+[node name="Sprite" parent="." index="1" unique_id=816511322]
 material = SubResource("ShaderMaterial_glow")
+position = Vector2(0, -34.999992)
+sprite_frames = ExtResource("2_frames")
+animation = &"move"
 offset = Vector2(0, 3)
 
-[node name="CollisionShape2D" parent="ContactArea" index="0"]
+[node name="ContactArea" parent="." index="3" unique_id=396075862]
+position = Vector2(0, -35)
+
+[node name="CollisionShape2D" parent="ContactArea" index="0" unique_id=1365652894]
 shape = SubResource("CircleShape2D_contact")

@@ -11,17 +11,17 @@
 [ext_resource type="Script" uid="uid://dogdkv8wf1aup" path="res://Game/level_up_controller.gd" id="9_controller"]
 [ext_resource type="PackedScene" uid="uid://c3wrxsi5y3wga" path="res://UI/level_up_screen.tscn" id="10_levelup"]
 [ext_resource type="Resource" uid="uid://bwkiemyaqx3qx" path="res://Upgrades/data/max_health.tres" id="11_buff_hp"]
-[ext_resource type="Resource" path="res://Upgrades/data/move_speed.tres" id="12_buff_speed"]
-[ext_resource type="Resource" path="res://Upgrades/data/pickup_range.tres" id="13_buff_pickup"]
+[ext_resource type="Resource" uid="uid://80eys6abn0x4" path="res://Upgrades/data/move_speed.tres" id="12_buff_speed"]
+[ext_resource type="Resource" uid="uid://2sdm6ic3o25o" path="res://Upgrades/data/pickup_range.tres" id="13_buff_pickup"]
 [ext_resource type="Resource" uid="uid://cp1k804eea8cb" path="res://Upgrades/data/health_regen.tres" id="14_buff_regen"]
-[ext_resource type="Resource" path="res://Upgrades/data/damage.tres" id="15_buff_damage"]
-[ext_resource type="Resource" path="res://Upgrades/data/cooldown.tres" id="16_buff_cooldown"]
-[ext_resource type="Resource" path="res://Upgrades/data/area.tres" id="17_buff_area"]
-[ext_resource type="Resource" path="res://Upgrades/data/detonation.tres" id="18_detonation"]
-[ext_resource type="Resource" path="res://Upgrades/data/recoil.tres" id="19_recoil"]
+[ext_resource type="Resource" uid="uid://bas3ncl16sob" path="res://Upgrades/data/damage.tres" id="15_buff_damage"]
+[ext_resource type="Resource" uid="uid://lwqonbhk33g5" path="res://Upgrades/data/cooldown.tres" id="16_buff_cooldown"]
+[ext_resource type="Resource" uid="uid://3kdu8abljmkq" path="res://Upgrades/data/area.tres" id="17_buff_area"]
+[ext_resource type="Resource" uid="uid://7f2es5c0yamg" path="res://Upgrades/data/detonation.tres" id="18_detonation"]
+[ext_resource type="Resource" uid="uid://7l5m3d7np3bl" path="res://Upgrades/data/recoil.tres" id="19_recoil"]
 [ext_resource type="Script" uid="uid://bjtjdlej48us7" path="res://Spells/spell_data.gd" id="20_kmckd"]
-[ext_resource type="Resource" path="res://Upgrades/data/mana_hunger.tres" id="20_mana_hunger"]
-[ext_resource type="Resource" path="res://Upgrades/data/breakthrough.tres" id="21_breakthrough"]
+[ext_resource type="Resource" uid="uid://c7k6uk2lxgyid" path="res://Upgrades/data/mana_hunger.tres" id="20_mana_hunger"]
+[ext_resource type="Resource" uid="uid://dnmlalpxlyv1y" path="res://Upgrades/data/breakthrough.tres" id="21_breakthrough"]
 [ext_resource type="Resource" uid="uid://c2gidkgmle5wq" path="res://Spells/data/overflow.tres" id="21_uvvyr"]
 [ext_resource type="Resource" uid="uid://8eyiw0malhcq" path="res://Upgrades/data/echo.tres" id="22_echo"]
 [ext_resource type="Resource" uid="uid://d3eytknlboqqu" path="res://Spells/data/rending_arc.tres" id="22_uvvyr"]
@@ -52,6 +52,7 @@ size = Vector2(1920, 120)
 size = Vector2(120, 1080)
 
 [node name="Main" type="Node2D" unique_id=2006141022]
+y_sort_enabled = true
 script = ExtResource("1_b0md6")
 
 [node name="Floor" type="Sprite2D" parent="." unique_id=706659692]
@@ -139,6 +140,7 @@ position = Vector2(960, 540)
 [node name="Projectiles" type="Node2D" parent="." unique_id=965402342 groups=["projectile_container"]]
 
 [node name="Enemies" type="Node2D" parent="." unique_id=418229256 groups=["enemy_container"]]
+y_sort_enabled = true
 
 [node name="Spawners" type="Node2D" parent="." unique_id=1379679976]
 

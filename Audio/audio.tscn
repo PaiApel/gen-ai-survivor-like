@@ -1,0 +1,77 @@
+[gd_scene format=3 uid="uid://cgcficrip5d3i"]
+
+[ext_resource type="Script" uid="uid://dbtrg4sbxhor6" path="res://Audio/sfx_cue.gd" id="1_cue"]
+[ext_resource type="Script" uid="uid://bhfdrrixqcsgm" path="res://Audio/sfx_player.gd" id="2_player"]
+[ext_resource type="Script" uid="uid://bw0aihu3fdwg8" path="res://Audio/game_sfx_listener.gd" id="3_listener"]
+[ext_resource type="Script" uid="uid://c4xp54afva1ys" path="res://Audio/ui_click_sounds.gd" id="4_click"]
+[ext_resource type="AudioStream" uid="uid://thnfk0g77sep" path="res://Assets/Audio/SFX/shard_pickup.wav" id="5_shard"]
+[ext_resource type="AudioStream" uid="uid://btol4ce3fswxi" path="res://Assets/Audio/SFX/enemy_kill.wav" id="6_kill"]
+[ext_resource type="AudioStream" uid="uid://kscaqisnljeq" path="res://Assets/Audio/SFX/player_hurt.wav" id="7_hurt"]
+[ext_resource type="AudioStream" uid="uid://vb2bhxfdwocj" path="res://Assets/Audio/SFX/level_up.wav" id="8_level_up"]
+[ext_resource type="AudioStream" uid="uid://6s8t1hr4a4f5" path="res://Assets/Audio/SFX/fuse.wav" id="9_fuse"]
+[ext_resource type="AudioStream" uid="uid://tsnae6g42kra" path="res://Assets/Audio/SFX/death.wav" id="10_death"]
+[ext_resource type="AudioStream" uid="uid://dk2ffcxafjiib" path="res://Assets/Audio/SFX/win.wav" id="11_win"]
+[ext_resource type="AudioStream" uid="uid://c7160r657hlu2" path="res://Assets/Audio/SFX/ui_click.wav" id="12_click"]
+
+[sub_resource type="Resource" id="Resource_shard"]
+script = ExtResource("1_cue")
+stream = ExtResource("5_shard")
+pitch_variation = 0.06
+min_interval_seconds = 0.04
+
+[sub_resource type="Resource" id="Resource_kill"]
+script = ExtResource("1_cue")
+stream = ExtResource("6_kill")
+pitch_variation = 0.1
+min_interval_seconds = 0.05
+
+[sub_resource type="Resource" id="Resource_hurt"]
+script = ExtResource("1_cue")
+stream = ExtResource("7_hurt")
+pitch_variation = 0.03
+min_interval_seconds = 0.1
+
+[sub_resource type="Resource" id="Resource_level_up"]
+script = ExtResource("1_cue")
+stream = ExtResource("8_level_up")
+min_interval_seconds = 0.5
+
+[sub_resource type="Resource" id="Resource_fuse"]
+script = ExtResource("1_cue")
+stream = ExtResource("9_fuse")
+
+[sub_resource type="Resource" id="Resource_death"]
+script = ExtResource("1_cue")
+stream = ExtResource("10_death")
+
+[sub_resource type="Resource" id="Resource_win"]
+script = ExtResource("1_cue")
+stream = ExtResource("11_win")
+
+[sub_resource type="Resource" id="Resource_click"]
+script = ExtResource("1_cue")
+stream = ExtResource("12_click")
+pitch_variation = 0.03
+min_interval_seconds = 0.05
+
+[node name="Audio" type="Node" unique_id=1813124099]
+process_mode = 3
+
+[node name="SfxPlayer" type="Node" parent="." unique_id=663070562]
+script = ExtResource("2_player")
+
+[node name="GameSfxListener" type="Node" parent="." unique_id=22590935 node_paths=PackedStringArray("sfx_player")]
+script = ExtResource("3_listener")
+sfx_player = NodePath("../SfxPlayer")
+shard_pickup_cue = SubResource("Resource_shard")
+enemy_kill_cue = SubResource("Resource_kill")
+player_hurt_cue = SubResource("Resource_hurt")
+level_up_cue = SubResource("Resource_level_up")
+fuse_cue = SubResource("Resource_fuse")
+death_cue = SubResource("Resource_death")
+win_cue = SubResource("Resource_win")
+
+[node name="UiClickSounds" type="Node" parent="." unique_id=1644983382 node_paths=PackedStringArray("sfx_player")]
+script = ExtResource("4_click")
+sfx_player = NodePath("../SfxPlayer")
+click_cue = SubResource("Resource_click")

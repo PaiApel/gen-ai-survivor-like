@@ -55,7 +55,10 @@ func fuse(recipe: FusionRecipe) -> bool:
 		return false
 	_remove_spell(spell_a)
 	_remove_spell(spell_b)
-	return add_spell(recipe.result)
+	var was_added: bool = add_spell(recipe.result)
+	if was_added:
+		GameEvents.spell_fused.emit(recipe.result)
+	return was_added
 
 
 ## Every spell currently held, one per occupied slot.

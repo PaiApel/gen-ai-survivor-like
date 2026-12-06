@@ -3,9 +3,9 @@
 [ext_resource type="Script" uid="uid://dk5b7nbh28in6" path="res://Player/player.gd" id="1_player"]
 [ext_resource type="Script" uid="uid://djqvmg5ddysc3" path="res://Shared/health_component.gd" id="2_health"]
 [ext_resource type="Script" uid="uid://belcu3c61mag6" path="res://Spells/spell_holder.gd" id="3_holder"]
-[ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="4_fhl08"]
 [ext_resource type="Script" uid="uid://d2ff0pslj32ls" path="res://Player/player_stats.gd" id="5_stats"]
 [ext_resource type="Script" uid="uid://x56nthwxch4b" path="res://Player/experience.gd" id="6_experience"]
+[ext_resource type="Resource" uid="uid://c14qksiodu0ph" path="res://Spells/data/arcane_bolt.tres" id="6_od3ui"]
 [ext_resource type="SpriteFrames" path="res://Assets/SpriteFrames/mage_frames.tres" id="7_frames"]
 [ext_resource type="Shader" uid="uid://cfe5s7u7jpmo0" path="res://Assets/Shaders/glow.gdshader" id="8_glow"]
 
@@ -30,6 +30,7 @@ script = ExtResource("1_player")
 
 [node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=463724990]
 material = SubResource("ShaderMaterial_glow")
+position = Vector2(0, -36.999992)
 scale = Vector2(0.35, 0.35)
 sprite_frames = ExtResource("7_frames")
 animation = &"idle"
@@ -37,9 +38,11 @@ autoplay = "idle"
 offset = Vector2(0, 8)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1963734973]
+position = Vector2(0, -37)
 shape = SubResource("CapsuleShape2D_bdnpp")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=973961176]
+position = Vector2(0, -37)
 position_smoothing_enabled = true
 position_smoothing_speed = 8.0
 
@@ -50,7 +53,7 @@ invulnerability_time = 0.8
 
 [node name="SpellHolder" type="Node" parent="." unique_id=913006206 node_paths=PackedStringArray("stats")]
 script = ExtResource("3_holder")
-starting_spell = ExtResource("4_fhl08")
+starting_spell = ExtResource("6_od3ui")
 stats = NodePath("../PlayerStats")
 
 [node name="PlayerStats" type="Node" parent="." unique_id=1647325126]

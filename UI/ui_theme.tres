@@ -119,6 +119,22 @@ corner_radius_top_right = 12
 corner_radius_bottom_right = 12
 corner_radius_bottom_left = 12
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip"]
+content_margin_left = 10.0
+content_margin_top = 3.0
+content_margin_right = 10.0
+content_margin_bottom = 3.0
+bg_color = Color(0.1176, 0.1451, 0.2706, 1)
+border_width_left = 2
+border_width_top = 2
+border_width_right = 2
+border_width_bottom = 2
+border_color = Color(0.0157, 0.9765, 0.9882, 1)
+corner_radius_top_left = 10
+corner_radius_top_right = 10
+corner_radius_bottom_right = 10
+corner_radius_bottom_left = 10
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_background"]
 bg_color = Color(0.1686, 0.2, 0.3294, 1)
 border_width_left = 3
@@ -157,22 +173,6 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_chip"]
-content_margin_left = 10.0
-content_margin_top = 3.0
-content_margin_right = 10.0
-content_margin_bottom = 3.0
-bg_color = Color(0.1176, 0.1451, 0.2706, 1)
-border_width_left = 2
-border_width_top = 2
-border_width_right = 2
-border_width_bottom = 2
-border_color = Color(0.0157, 0.9765, 0.9882, 1)
-corner_radius_top_left = 10
-corner_radius_top_right = 10
-corner_radius_bottom_right = 10
-corner_radius_bottom_left = 10
-
 [resource]
 default_font = ExtResource("1_nunito")
 Button/colors/font_color = Color(0.95, 0.97, 1, 1)
@@ -191,6 +191,8 @@ CardButton/base_type = &"Button"
 CardButton/styles/hover = SubResource("StyleBoxFlat_card_hover")
 CardButton/styles/normal = SubResource("StyleBoxFlat_card_normal")
 CardButton/styles/pressed = SubResource("StyleBoxFlat_card_pressed")
+ChipPanel/base_type = &"PanelContainer"
+ChipPanel/styles/panel = SubResource("StyleBoxFlat_chip")
 DisplayLabel/base_type = &"Label"
 DisplayLabel/colors/font_outline_color = Color(0.0667, 0.0824, 0.1647, 1)
 DisplayLabel/constants/outline_size = 4
@@ -199,8 +201,6 @@ HealthBar/base_type = &"ProgressBar"
 HealthBar/styles/background = SubResource("StyleBoxFlat_bar_background")
 HealthBar/styles/fill = SubResource("StyleBoxFlat_bar_fill_health")
 PanelContainer/styles/panel = SubResource("StyleBoxFlat_panel")
-ChipPanel/base_type = &"PanelContainer"
-ChipPanel/styles/panel = SubResource("StyleBoxFlat_chip")
 ProgressBar/styles/background = SubResource("StyleBoxFlat_bar_background")
 ProgressBar/styles/fill = SubResource("StyleBoxFlat_bar_fill_xp")
 SectionLabel/base_type = &"Label"
