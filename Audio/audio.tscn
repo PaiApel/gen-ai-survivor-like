@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://bhfdrrixqcsgm" path="res://Audio/sfx_player.gd" id="2_player"]
 [ext_resource type="Script" uid="uid://bw0aihu3fdwg8" path="res://Audio/game_sfx_listener.gd" id="3_listener"]
 [ext_resource type="Script" uid="uid://c4xp54afva1ys" path="res://Audio/ui_click_sounds.gd" id="4_click"]
+[ext_resource type="Script" path="res://Audio/audio_settings.gd" id="13_settings"]
 [ext_resource type="AudioStream" uid="uid://thnfk0g77sep" path="res://Assets/Audio/SFX/shard_pickup.wav" id="5_shard"]
 [ext_resource type="AudioStream" uid="uid://btol4ce3fswxi" path="res://Assets/Audio/SFX/enemy_kill.wav" id="6_kill"]
 [ext_resource type="AudioStream" uid="uid://kscaqisnljeq" path="res://Assets/Audio/SFX/player_hurt.wav" id="7_hurt"]
@@ -75,3 +76,6 @@ win_cue = SubResource("Resource_win")
 script = ExtResource("4_click")
 sfx_player = NodePath("../SfxPlayer")
 click_cue = SubResource("Resource_click")
+
+[node name="AudioSettings" type="Node" parent="." groups=["audio_settings"]]
+script = ExtResource("13_settings")

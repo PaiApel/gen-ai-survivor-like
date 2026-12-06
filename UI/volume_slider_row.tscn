@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://cue54dh5pjwkk"]
+
+[ext_resource type="Script" uid="uid://bg2hmac007qu6" path="res://UI/volume_slider_row.gd" id="1_row"]
+
+[node name="VolumeSliderRow" type="HBoxContainer" unique_id=1542461327]
+custom_minimum_size = Vector2(520, 0)
+theme_override_constants/separation = 16
+script = ExtResource("1_row")
+
+[node name="NameLabel" type="Label" parent="." unique_id=1201926414]
+custom_minimum_size = Vector2(120, 0)
+layout_mode = 2
+theme_type_variation = &"SectionLabel"
+text = "Master"
+vertical_alignment = 1
+
+[node name="Slider" type="HSlider" parent="." unique_id=286963352]
+custom_minimum_size = Vector2(280, 32)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+max_value = 1.0
+step = 0.05
+value = 1.0
+
+[node name="PercentLabel" type="Label" parent="." unique_id=2117550684]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+text = "100%"
+horizontal_alignment = 2
+vertical_alignment = 1

@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://b77pkr0ri1pg2" path="res://UI/main_menu.gd" id="1_menu"]
 [ext_resource type="PackedScene" uid="uid://q47embq3y3q1" path="res://Game/main.tscn" id="2_game"]
+[ext_resource type="PackedScene" path="res://UI/volume_slider_row.tscn" id="3_row"]
 
 [node name="MainMenu" type="Control" unique_id=336908764]
 layout_mode = 3
@@ -57,6 +58,12 @@ layout_mode = 2
 size_flags_horizontal = 4
 text = "How to Play"
 
+[node name="SettingsButton" type="Button" parent="MenuPage/Content"]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Settings"
+
 [node name="ExitButton" type="Button" parent="MenuPage/Content" unique_id=390273793]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
@@ -99,6 +106,51 @@ Survive until the countdown reaches zero."
 autowrap_mode = 3
 
 [node name="BackButton" type="Button" parent="HowToPlayPage/Content" unique_id=757504566]
+custom_minimum_size = Vector2(260, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "Back"
+
+[node name="SettingsPage" type="CenterContainer" parent="."]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Content" type="VBoxContainer" parent="SettingsPage"]
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="HeadingLabel" type="Label" parent="SettingsPage/Content"]
+layout_mode = 2
+theme_type_variation = &"DisplayLabel"
+theme_override_font_sizes/font_size = 48
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Rows" type="VBoxContainer" parent="SettingsPage/Content"]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="MasterRow" parent="SettingsPage/Content/Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+bus_name = &"Master"
+title = "Master"
+
+[node name="MusicRow" parent="SettingsPage/Content/Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+bus_name = &"Music"
+title = "Music"
+
+[node name="SfxRow" parent="SettingsPage/Content/Rows" instance=ExtResource("3_row")]
+layout_mode = 2
+bus_name = &"SFX"
+title = "SFX"
+
+[node name="BackButton" type="Button" parent="SettingsPage/Content"]
 custom_minimum_size = Vector2(260, 48)
 layout_mode = 2
 size_flags_horizontal = 4
