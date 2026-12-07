@@ -5,6 +5,11 @@
 [ext_resource type="Script" uid="uid://bw0aihu3fdwg8" path="res://Audio/game_sfx_listener.gd" id="3_listener"]
 [ext_resource type="Script" uid="uid://c4xp54afva1ys" path="res://Audio/ui_click_sounds.gd" id="4_click"]
 [ext_resource type="Script" path="res://Audio/audio_settings.gd" id="13_settings"]
+[ext_resource type="Script" path="res://Audio/music_player.gd" id="14_music"]
+[ext_resource type="AudioStream" uid="uid://cxkw87xv5lmfa" path="res://Assets/Audio/Music/music_gameplay_stem_1.wav" id="15_stem_1"]
+[ext_resource type="AudioStream" uid="uid://btvbmp3rymc1c" path="res://Assets/Audio/Music/music_gameplay_stem_2.wav" id="16_stem_2"]
+[ext_resource type="AudioStream" uid="uid://rxd1pf2qxan4" path="res://Assets/Audio/Music/music_gameplay_stem_3.wav" id="17_stem_3"]
+[ext_resource type="AudioStream" uid="uid://chix725n2iey3" path="res://Assets/Audio/Music/music_menu.wav" id="18_menu"]
 [ext_resource type="AudioStream" uid="uid://thnfk0g77sep" path="res://Assets/Audio/SFX/shard_pickup.wav" id="5_shard"]
 [ext_resource type="AudioStream" uid="uid://btol4ce3fswxi" path="res://Assets/Audio/SFX/enemy_kill.wav" id="6_kill"]
 [ext_resource type="AudioStream" uid="uid://kscaqisnljeq" path="res://Assets/Audio/SFX/player_hurt.wav" id="7_hurt"]
@@ -55,6 +60,15 @@ stream = ExtResource("12_click")
 pitch_variation = 0.03
 min_interval_seconds = 0.05
 
+[sub_resource type="AudioStreamSynchronized" id="AudioStreamSynchronized_gameplay"]
+stream_count = 3
+stream_0/stream = ExtResource("15_stem_1")
+stream_0/volume = 0.0
+stream_1/stream = ExtResource("16_stem_2")
+stream_1/volume = 0.0
+stream_2/stream = ExtResource("17_stem_3")
+stream_2/volume = 0.0
+
 [node name="Audio" type="Node" unique_id=1813124099]
 process_mode = 3
 
@@ -79,3 +93,16 @@ click_cue = SubResource("Resource_click")
 
 [node name="AudioSettings" type="Node" parent="." groups=["audio_settings"]]
 script = ExtResource("13_settings")
+
+[node name="MusicPlayer" type="Node" parent="." groups=["music_player"]]
+script = ExtResource("14_music")
+
+[node name="MenuPlayer" type="AudioStreamPlayer" parent="MusicPlayer"]
+stream = ExtResource("18_menu")
+volume_db = -8.0
+bus = &"Music"
+
+[node name="GameplayPlayer" type="AudioStreamPlayer" parent="MusicPlayer"]
+stream = SubResource("AudioStreamSynchronized_gameplay")
+volume_db = -4.0
+bus = &"Music"

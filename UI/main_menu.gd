@@ -25,6 +25,11 @@ func _ready() -> void:
 	_settings_button.pressed.connect(_on_settings_button_pressed)
 	_settings_back_button.pressed.connect(_on_settings_back_button_pressed)
 	_show_menu_page()
+	var music: MusicPlayer = get_tree().get_first_node_in_group("music_player") as MusicPlayer
+	if music == null:
+		push_warning("MainMenu found no node in group 'music_player', so there is no menu music.")
+	else:
+		music.play_menu()
 
 
 ## Shows the button list and focuses Play, so Enter or Space starts a run.

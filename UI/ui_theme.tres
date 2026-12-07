@@ -2,8 +2,8 @@
 
 [ext_resource type="FontFile" uid="uid://cqlp6ichpxsi5" path="res://Assets/Fonts/Nunito/Nunito-Regular.ttf" id="1_nunito"]
 [ext_resource type="FontFile" uid="uid://blcvywna7j2lj" path="res://Assets/Fonts/Lilita One/LilitaOne-Regular.ttf" id="2_lilita"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/slider_grabber.svg" id="3_grabber"]
-[ext_resource type="Texture2D" path="res://Assets/Icons/slider_grabber_highlight.svg" id="4_grabber_highlight"]
+[ext_resource type="Texture2D" uid="uid://ctk23yi8mbsue" path="res://Assets/Icons/slider_grabber.svg" id="3_grabber"]
+[ext_resource type="Texture2D" uid="uid://cpdq673bfdnn" path="res://Assets/Icons/slider_grabber_highlight.svg" id="4_grabber_highlight"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_disabled"]
 content_margin_left = 16.0
@@ -137,6 +137,34 @@ corner_radius_top_right = 10
 corner_radius_bottom_right = 10
 corner_radius_bottom_left = 10
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.0157, 0.9765, 0.9882, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0667, 0.0824, 0.1647, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_track"]
+content_margin_top = 8.0
+content_margin_bottom = 8.0
+bg_color = Color(0.1686, 0.2, 0.3294, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.0667, 0.0824, 0.1647, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_right = 8
+corner_radius_bottom_left = 8
+
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_bar_background"]
 bg_color = Color(0.1686, 0.2, 0.3294, 1)
 border_width_left = 3
@@ -175,34 +203,6 @@ corner_radius_top_right = 4
 corner_radius_bottom_right = 4
 corner_radius_bottom_left = 4
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_track"]
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.1686, 0.2, 0.3294, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.0667, 0.0824, 0.1647, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_slider_fill"]
-content_margin_top = 8.0
-content_margin_bottom = 8.0
-bg_color = Color(0.0157, 0.9765, 0.9882, 1)
-border_width_left = 3
-border_width_top = 3
-border_width_right = 3
-border_width_bottom = 3
-border_color = Color(0.0667, 0.0824, 0.1647, 1)
-corner_radius_top_left = 8
-corner_radius_top_right = 8
-corner_radius_bottom_right = 8
-corner_radius_bottom_left = 8
-
 [resource]
 default_font = ExtResource("1_nunito")
 Button/colors/font_color = Color(0.95, 0.97, 1, 1)
@@ -227,6 +227,13 @@ DisplayLabel/base_type = &"Label"
 DisplayLabel/colors/font_outline_color = Color(0.0667, 0.0824, 0.1647, 1)
 DisplayLabel/constants/outline_size = 4
 DisplayLabel/fonts/font = ExtResource("2_lilita")
+HSlider/icons/grabber = ExtResource("3_grabber")
+HSlider/icons/grabber_disabled = ExtResource("3_grabber")
+HSlider/icons/grabber_highlight = ExtResource("4_grabber_highlight")
+HSlider/styles/focus = SubResource("StyleBoxFlat_button_focus")
+HSlider/styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
+HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
+HSlider/styles/slider = SubResource("StyleBoxFlat_slider_track")
 HealthBar/base_type = &"ProgressBar"
 HealthBar/styles/background = SubResource("StyleBoxFlat_bar_background")
 HealthBar/styles/fill = SubResource("StyleBoxFlat_bar_fill_health")
@@ -236,10 +243,3 @@ ProgressBar/styles/fill = SubResource("StyleBoxFlat_bar_fill_xp")
 SectionLabel/base_type = &"Label"
 SectionLabel/font_sizes/font_size = 20
 SectionLabel/fonts/font = ExtResource("2_lilita")
-HSlider/icons/grabber = ExtResource("3_grabber")
-HSlider/icons/grabber_disabled = ExtResource("3_grabber")
-HSlider/icons/grabber_highlight = ExtResource("4_grabber_highlight")
-HSlider/styles/focus = SubResource("StyleBoxFlat_button_focus")
-HSlider/styles/grabber_area = SubResource("StyleBoxFlat_slider_fill")
-HSlider/styles/grabber_area_highlight = SubResource("StyleBoxFlat_slider_fill")
-HSlider/styles/slider = SubResource("StyleBoxFlat_slider_track")

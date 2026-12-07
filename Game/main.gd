@@ -1,7 +1,7 @@
 extends Node2D
 ## Runs one play session: ends it when the player dies or the run clock runs
-## out, handles restart and the return to the main menu, and hides the mouse cursor
-## except while a screen that needs it is open.
+## out, handles restart and the return to the main menu, hides the mouse cursor
+## except while a screen that needs it is open, and starts the gameplay music.
 
 ## UID of the main menu scene. A UID survives the file being moved or renamed. It is
 ## a string and not a PackedScene because the menu already holds this scene, and two
@@ -29,6 +29,11 @@ func _ready() -> void:
 	_level_up_screen.visibility_changed.connect(_update_cursor)
 	_game_over_screen.visibility_changed.connect(_update_cursor)
 	_update_cursor()
+	var music: MusicPlayer = get_tree().get_first_node_in_group("music_player") as MusicPlayer
+	if music == null:
+		push_warning("Main found no node in group 'music_player', so there is no music.")
+	else:
+		music.play_gameplay()
 
 
 func _exit_tree() -> void:
